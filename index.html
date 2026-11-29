@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Egg Incubator – Makerspace Engineering Journal by Team No. 12, Sanjivani University (Academic Year 2026–2027). Project Guide: Dr. Kiran Wakchaure." />
+  <title>Smart Egg Incubator | Engineering Journal – Team No. 12</title>
+
+  <!-- Google Fonts with safe system font fallbacks if offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- =========================================================================
+       HOW TO EDIT THIS WEBSITE (BEGINNER GUIDE)
+       1. TEXT: Search for "[Placeholder" or "TBD" to replace placeholders with
+          your real team names, dates, specifications, and test readings.
+       2. IMAGES: Replace files inside the "images/" folder, or update the
+          "src" attribute on any <img> tag (e.g., images/hero-prototype.jpg).
+       3. CODE: Paste your final verified Arduino Nano sketch inside the
+          <pre id="arduinoCodeBlock"> element in the Arduino Code section.
+       4. LINKS: Update href="#" links in the Documentation & Resources section.
+       ========================================================================= -->
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =========================
+       STICKY NAVIGATION BAR
+       ========================= -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Smart Egg Incubator Home">
+        <span class="brand-mark" aria-hidden="true">SE</span>
+        <span class="brand-text">
+          <span class="brand-title">Smart Egg Incubator</span>
+          <span class="brand-sub">Team 12 · Journal</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#project-brief">Project Brief</a></li>
+          <li><a href="#working-principle">Working Principle</a></li>
+          <li><a href="#project-journey">Project Journey</a></li>
+          <li><a href="#mechanical-design">Mechanical Design &amp; CAD</a></li>
+          <li><a href="#electronics-control">Electronics &amp; Control Logic</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#testing-results">Testing &amp; Results</a></li>
+          <li><a href="#safety-maintenance">Safety &amp; Maintenance</a></li>
+          <li><a href="#documentation-resources">Documentation &amp; Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================
+         HERO SECTION (DARK NAVY)
+         ========================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="hero-eyebrow">ENGINEERING JOURNAL · TEAM NO. 12</p>
+          <h1 id="hero-title" class="hero-title">Smart Egg Incubator</h1>
+          <p class="hero-description">
+            An Arduino Nano-based temperature monitoring and control prototype using a DHT22 sensor, relay-controlled heating bulbs, circulation fan, and LCD display.
+          </p>
+
+          <!-- EDIT HERE: Institutional & Project Metadata -->
+          <dl class="hero-meta-grid">
+            <div class="hero-meta-item">
+              <dt>Institution</dt>
+              <dd>Sanjivani University</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Academic Year</dt>
+              <dd>2026–2027</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Project Guide</dt>
+              <dd>Dr. Kiran Wakchaure</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Program</dt>
+              <dd>Makerspace Engineering Project</dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions">
+            <a href="#project-brief" class="btn btn-primary">Explore Project</a>
+            <a href="#documentation-resources" class="btn btn-secondary">Project Documentation</a>
+          </div>
+
+          <!-- Quick anchor bar for supplementary engineering sections -->
+          <div class="hero-quick-links" aria-label="Quick section links">
+            <span>Jump to:</span>
+            <a href="#arduino-code">Arduino Code</a>
+            <a href="#photo-gallery">Photo Gallery</a>
+            <a href="#team">Team No. 12</a>
+            <a href="#additional-skills">Additional Work</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-image-card">
+            <!-- Hero prototype photograph (click to enlarge in lightbox) -->
+            <img
+              src="images/hero-prototype.jpg"
+              alt="Smart Egg Incubator prototype showing top-mounted electronics, 16x2 I2C LCD display, heating bulb, and 6 eggs in the green tray"
+              class="lightbox-trigger"
+              data-caption="Smart Egg Incubator Prototype – Team No. 12 (Active 6-egg trial &amp; top-mounted control electronics)"
+            />
+            <figcaption>
+              <span class="status-pill status-reported">Prototype Unit</span>
+              <span>Front View — 6-Egg Trial &amp; Top Control Assembly</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         1. PROJECT BRIEF
+         ========================= -->
+    <section id="project-brief" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">01 · Overview &amp; Scope</span>
+          <h2>Project Brief</h2>
+          <p class="section-lead">
+            System overview, engineering problem statement, project objectives, and reported specifications for the Smart Egg Incubator prototype.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-header-row">
+              <h3>Problem Statement</h3>
+              <span class="badge badge-neutral">Scope Definition</span>
+            </div>
+            <p>
+              Manual monitoring of incubator temperature may miss temperature changes between checks. This prototype uses a sensor and controller to monitor temperature and request heating based on programmed temperature thresholds.
+            </p>
+            <div class="callout-note">
+              <strong>Current Operational Scope:</strong> Temperature sensing and heating requests are handled by the Arduino Nano controller, while egg turning and humidity management (water tray) are currently performed manually.
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header-row">
+              <h3>Project Objectives</h3>
+              <span class="badge badge-teal">5 Core Goals</span>
+            </div>
+            <ul class="check-list">
+              <li>Monitor chamber temperature and relative humidity using a DHT22 sensor.</li>
+              <li>Control two 60 W heating bulbs via a relay module based on programmed temperature thresholds.</li>
+              <li>Display live sensor readings and control status on a 16×2 I2C LCD display.</li>
+              <li>Circulate air inside the incubator chamber using a circulation fan.</li>
+              <li>Document fabrication, assembly, electronics integration, and prototype testing.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Project Specifications Cards -->
+        <div class="subsection-title-row">
+          <h3>Project Specifications</h3>
+          <span class="status-pill status-reported">Reported Prototype Parameters</span>
+        </div>
+
+        <div class="spec-grid">
+          <article class="spec-card">
+            <span class="spec-label">Design Capacity</span>
+            <p class="spec-value">20</p>
+            <p class="spec-desc">Reported tray capacity (eggs)</p>
+            <span class="badge badge-outline">Reported Capacity</span>
+          </article>
+
+          <article class="spec-card">
+            <span class="spec-label">Trial Load</span>
+            <p class="spec-value">6</p>
+            <p class="spec-desc">Eggs in reported trial</p>
+            <span class="badge badge-teal">Reported Trial</span>
+          </article>
+
+          <article class="spec-card">
+            <span class="spec-label">Egg Turning</span>
+            <p class="spec-value">Manual</p>
+            <p class="spec-desc">No motorized turning mechanism installed</p>
+            <span class="badge badge-neutral">Manual Operation</span>
+          </article>
+
+          <article class="spec-card">
+            <span class="spec-label">Nominal Heating Load</span>
+            <p class="spec-value">120 W</p>
+            <p class="spec-desc">Two 60 W incandescent heating bulbs (2 × 60 W)</p>
+            <span class="badge badge-outline">Rated Load</span>
+          </article>
+        </div>
+
+        <!-- Distinction Banner: Design Capacity vs Tested Results -->
+        <div class="distinction-banner" role="note" aria-label="Capacity vs Tested Results Distinction">
+          <div class="distinction-col">
+            <h4>Reported Design Capacity</h4>
+            <p>
+              The egg tray is designed with a reported capacity of <strong>20 eggs</strong> and a nominal <strong>120 W</strong> (2 × 60 W) heating configuration inside an approximately <strong>45 × 45 cm</strong> enclosure (dimensions subject to confirmation).
+            </p>
+          </div>
+          <div class="distinction-divider" aria-hidden="true"></div>
+          <div class="distinction-col">
+            <h4>Actual Reported Trial &amp; Verification Status</h4>
+            <p>
+              The reported trial involved <strong>6 eggs</strong> with manual egg turning and manual humidity management. Quantitative test logs and hatching outcomes are intentionally left as placeholders in <a href="#testing-results">Testing &amp; Results</a> until verified experimental records are entered.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         2. WORKING PRINCIPLE
+         ========================= -->
+    <section id="working-principle" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">02 · System Architecture</span>
+          <h2>Working Principle</h2>
+          <p class="section-lead">
+            Closed-loop temperature sensing and threshold-based heating control with local display, air circulation, and alarm indication. Click any block in the diagram to inspect its engineering role.
+          </p>
+        </div>
+
+        <!-- Interactive Control Flow Diagram -->
+        <div class="card flow-card">
+          <div class="flow-toolbar">
+            <span class="flow-instruction">Interactive Signal Flow · Click a block to inspect details</span>
+            <button type="button" class="btn-text" id="resetFlowBtn">Reset Selection</button>
+          </div>
+
+          <div class="flow-diagram" role="region" aria-label="System Signal Flow Diagram">
+            <!-- Primary Control Chain -->
+            <div class="flow-main-chain">
+              <button type="button" class="flow-node is-active" data-node="dht22">
+                <span class="node-step">INPUT · SENSOR</span>
+                <strong>DHT22 Sensor</strong>
+                <small>Measures chamber °C &amp; %RH</small>
+              </button>
+
+              <div class="flow-arrow" aria-hidden="true">
+                <span>Digital Signal</span>
+                <svg viewBox="0 0 40 16"><path d="M0 8h34m-6-5l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <button type="button" class="flow-node flow-node-core" data-node="nano">
+                <span class="node-step">CONTROLLER</span>
+                <strong>Arduino Nano</strong>
+                <small>Evaluates thresholds (36.5–37.5°C)</small>
+              </button>
+
+              <div class="flow-arrow" aria-hidden="true">
+                <span>Control Pin</span>
+                <svg viewBox="0 0 40 16"><path d="M0 8h34m-6-5l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <button type="button" class="flow-node" data-node="relay">
+                <span class="node-step">SWITCHING</span>
+                <strong>Relay Module</strong>
+                <small>Isolates &amp; switches AC load</small>
+              </button>
+
+              <div class="flow-arrow" aria-hidden="true">
+                <span>Switched Power</span>
+                <svg viewBox="0 0 40 16"><path d="M0 8h34m-6-5l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <button type="button" class="flow-node" data-node="bulbs">
+                <span class="node-step">ACTUATOR · HEAT</span>
+                <strong>Heating Bulbs</strong>
+                <small>2 × 60 W (120 W nominal)</small>
+              </button>
+            </div>
+
+            <!-- Peripheral Branch -->
+            <div class="flow-peripherals">
+              <button type="button" class="flow-node flow-node-peripheral" data-node="lcd">
+                <span class="node-step">USER INTERFACE · I2C</span>
+                <strong>16×2 I2C LCD Display</strong>
+                <small>Displays Temp, Humidity &amp; Status</small>
+              </button>
+
+              <button type="button" class="flow-node flow-node-peripheral" data-node="fan">
+                <span class="node-step">AIRFLOW</span>
+                <strong>Circulation Fan</strong>
+                <small>Distributes heated air inside chamber</small>
+              </button>
+
+              <button type="button" class="flow-node flow-node-peripheral" data-node="buzzer">
+                <span class="node-step">ALERT OUTPUT · D10</span>
+                <strong>Buzzer</strong>
+                <small>2 kHz tone at &ge; 37.5°C</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Detail Panel updated by JS -->
+          <div class="flow-detail-panel" id="flowDetailPanel" aria-live="polite">
+            <div class="flow-detail-head">
+              <span class="badge badge-teal" id="flowDetailBadge">INPUT · SENSOR (VERIFIED)</span>
+              <h3 id="flowDetailTitle">DHT22 Temperature &amp; Humidity Sensor</h3>
+            </div>
+            <p id="flowDetailDesc">
+              Samples chamber air temperature (°C) and relative humidity (%RH) every 2 seconds via <code>DHT.h</code> and sends digital readings to Arduino Nano pin <code>D2</code>.
+            </p>
+            <div class="flow-detail-meta">
+              <div><span>Interface:</span> <strong id="flowDetailInterface">Digital Pin D2 (DHT22)</strong></div>
+              <div><span>Role in Loop:</span> <strong id="flowDetailRole">Primary chamber feedback sensor</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Component Engineering Explanations -->
+        <div class="grid-3 principle-cards">
+          <article class="card">
+            <h3>1. Sensing (DHT22 on D2)</h3>
+            <p>
+              Measures chamber temperature and relative humidity digitally on pin <code>D2</code> every 2 seconds. If <code>isnan()</code> occurs, the controller shuts off the heater and reports a sensor error.
+            </p>
+          </article>
+          <article class="card">
+            <h3>2. Processing (Arduino Nano)</h3>
+            <p>
+              Reads sensor values and runs threshold logic: requesting heat ON at or below <code>36.5 °C</code>, holding the prior state within the hysteresis band, and turning heating OFF at or above <code>37.5 °C</code>.
+            </p>
+          </article>
+          <article class="card">
+            <h3>3. Switching &amp; Heating (Relay on D9)</h3>
+            <p>
+              The 1-channel relay module on pin <code>D9</code> uses Active-LOW logic (<code>RELAY_ON = LOW</code>, <code>RELAY_OFF = HIGH</code>) to switch the AC heating bulb circuit safely.
+            </p>
+          </article>
+          <article class="card">
+            <h3>4. Local Readout (16×2 I2C LCD)</h3>
+            <p>
+              Uses <code>hd44780_I2Cexp</code> over I2C (auto-detected address) to display <code>Temp:&lt;t&gt;°C</code> on Row 0 and <code>H:&lt;h&gt;% Heat:ON/OFF</code> on Row 1.
+            </p>
+          </article>
+          <article class="card">
+            <h3>5. Air Circulation (Fan)</h3>
+            <p>
+              Moves air across the heating bulb and around the egg tray to reduce localized hot spots and improve chamber temperature uniformity.
+            </p>
+          </article>
+          <article class="card">
+            <h3>6. Audible Alert (Buzzer on D10)</h3>
+            <p>
+              Connected to pin <code>D10</code>; emits a continuous <code>2000 Hz</code> tone via <code>tone()</code> whenever temperature reaches or exceeds <code>37.5 °C</code>, and silences via <code>noTone()</code> below <code>37.5 °C</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         3. PROJECT JOURNEY
+         ========================= -->
+    <section id="project-journey" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">03 · Development Log</span>
+          <h2>Project Journey</h2>
+          <p class="section-lead">
+            Chronological engineering journal tracking development from initial concept to final prototype. Replace placeholder dates, logs, and photos with verified project records.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <!-- EDIT HERE: Update dates, descriptions, and images/journey-XX-*.svg for each milestone -->
+          <li class="timeline-item">
+            <div class="timeline-marker">01</div>
+            <div class="timeline-card card">
+              <div class="timeline-body">
+                <div class="timeline-meta">
+                  <span class="badge badge-outline">[Date TBD]</span>
+                  <span class="status-pill status-reported">Stage Documented</span>
+                </div>
+                <h3>Idea and Problem Identification</h3>
+                <p>
+                  The idea of developing a Smart Egg Incubator emerged from the need to maintain a suitable temperature inside an egg incubation chamber. During the initial brainstorming phase at the Makerspace, we identified that manually monitoring temperature can be challenging because temperature fluctuations may occur between manual checks.
+                </p>
+                <p>
+                  Our team decided to develop an Arduino Nano-based incubator prototype that could continuously monitor temperature and automatically control the heating system using a sensor, relay module, and heating bulbs.
+                </p>
+                <p>
+                  The initial concept focused on combining mechanical fabrication, electronic integration, and programming to create a practical engineering prototype. This project provided an opportunity to apply our engineering knowledge to a real-world problem through the Makerspace development process.
+                </p>
+                <h4 class="timeline-subhead">Key Focus at this Stage:</h4>
+                <ul class="timeline-list">
+                  <li>Identifying the problem of manual temperature monitoring.</li>
+                  <li>Understanding the basic requirements of egg incubation.</li>
+                  <li>Exploring sensor-based temperature monitoring.</li>
+                  <li>Planning an Arduino-based automatic heating control system.</li>
+                  <li>Developing the initial project concept at the Makerspace.</li>
+                </ul>
+              </div>
+              <figure class="timeline-thumb">
+                <img src="images/journey-01-idea.jpg" alt="Smart Egg Incubator concept infographic showing Problem, Idea, Focus, Key Features, and Project Development Process" class="lightbox-trigger" data-caption="Stage 01: Idea and problem identification — Concept Overview" />
+              </figure>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker">02</div>
+            <div class="timeline-card card">
+              <div class="timeline-body">
+                <div class="timeline-meta">
+                  <span class="badge badge-outline">[Date TBD]</span>
+                  <span class="status-pill status-reported">Stage Documented</span>
+                </div>
+                <h3>Planning and Research</h3>
+                <p>
+                  Our team researched the basic requirements of an egg incubator. We studied temperature monitoring, humidity control, manual egg turning, and the working of sensors.
+                </p>
+                <p>
+                  We planned to use an Arduino Nano, temperature sensor, relay module, and heating bulb to maintain the required temperature automatically.
+                </p>
+                <p>
+                  We also studied the incubator structure and planned the electronic and mechanical components for our prototype.
+                </p>
+              </div>
+              <figure class="timeline-thumb">
+                <img src="images/journey-02-planning.jpg" alt="Smart Egg Incubator Planning and Research overview showing incubation temperature band, manual schedule, key concepts, and research goal" class="lightbox-trigger" data-caption="Stage 02: Planning and Research — System &amp; Component Planning" />
+              </figure>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker">03</div>
+            <div class="timeline-card card">
+              <div class="timeline-body">
+                <div class="timeline-meta">
+                  <span class="badge badge-outline">[Date TBD]</span>
+                  <span class="status-pill status-reported">Stage Documented</span>
+                </div>
+                <h3>Material Selection</h3>
+                <p>
+                  The materials and electronic components required for the Smart Egg Incubator were selected carefully. The main components include Arduino Nano, DHT22 temperature and humidity sensor, relay module, 60W heating bulbs, cooling fan, LCD display, buzzer, insulation material, and transparent viewing window. These components were selected to maintain the required temperature and humidity inside the incubator and to provide automatic monitoring and control.
+                </p>
+              </div>
+              <figure class="timeline-thumb">
+                <img src="images/journey-03-materials.jpg" alt="Selected electronic components including Arduino Nano perfboard assembly, 16x2 I2C LCD, relay, sensor, cooling fan, and power adapter" class="lightbox-trigger" data-caption="Stage 03: Material Selection — Controller board, LCD, fan &amp; power supply" />
+              </figure>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker">04</div>
+            <div class="timeline-card card">
+              <div class="timeline-body">
+                <div class="timeline-meta">
+                  <span class="badge badge-outline">[Date TBD]</span>
+                  <span class="status-pill status-reported">Stage Documented</span>
+                </div>
+                <h3>Box Fabrication</h3>
+                <p>
+                  The outer enclosure of the Smart Egg Incubator was fabricated according to the required design. The box structure was prepared by cutting and joining the selected materials. Proper space was provided for the egg tray, heating bulbs, fan, water tray, and electronic components. Insulation was added to reduce heat loss and maintain a stable temperature inside the incubator. A front opening and viewing window were also provided for easy operation and inspection.
+                </p>
+              </div>
+              <figure class="timeline-thumb">
+                <img src="images/journey-04-fabrication.jpg" alt="Team members fabricating and assembling the outer incubator box structure in the Makerspace" class="lightbox-trigger" style="object-position: center 62%;" data-caption="Stage 04: Box Fabrication — Assembling the incubator enclosure at the Makerspace" />
+              </figure>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker">05</div>
+            <div class="timeline-card card">
+              <div class="timeline-body">
+                <div class="timeline-meta">
+                  <span class="badge badge-outline">[Date TBD]</span>
+                  <span class="status-pill status-reported">Stage Documented</span>
+                </div>
+                <h3>Component Installation</h3>
+                <p>
+                  The electronic and mechanical components were installed inside the incubator enclosure. The heating bulbs were mounted in suitable positions to provide uniform heat distribution. The circulation fan was installed to maintain proper air circulation. The egg tray was placed inside the incubator, and a water tray was provided to maintain humidity. The DHT22 sensor, Arduino Nano, relay module, LCD display, and buzzer were installed and connected for automatic temperature and humidity monitoring and control.
+                </p>
+              </div>
+              <figure class="timeline-thumb">
+                <img src="images/journey-05-installation.jpg" alt="Installed Arduino Nano, relay module, buzzer, and 16x2 I2C LCD mounted on the incubator top panel" class="lightbox-trigger" data-caption="Stage 05: Component Installation — Mounted Arduino Nano, Relay, Buzzer &amp; 16x2 I2C LCD" />
+              </figure>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker">06</div>
+            <div class="timeline-card card">
+              <div class="timeline-body">
+                <div class="timeline-meta">
+                  <span class="badge badge-outline">[Date TBD]</span>
+                  <span class="status-pill status-reported">Verified</span>
+                </div>
+                <h3>Electronics Integration</h3>
+                <p>
+                  The electronic control hardware was integrated and wired around the <strong>Arduino Nano</strong> main controller. A <strong>12 V DC power supply</strong> feeds a <strong>12 V-to-5 V DC-DC buck converter</strong> to supply regulated 5 V power to the control electronics, while the <strong>DHT22</strong> sensor (<code>D2</code>), <strong>1-channel relay module</strong> (<code>D9</code>, Active-LOW), <strong>buzzer</strong> (<code>D10</code>), and <strong>16×2 I2C LCD</strong> (I2C bus <code>A4/A5</code> via <code>hd44780_I2Cexp</code>) are wired on the top control assembly.
+                </p>
+                <p>
+                  <em>Verification Status:</em> <strong>Verified</strong> against the uploaded Arduino sketch (<code>code/smart_egg_incubator.ino</code>) and prototype hardware photographs.
+                </p>
+              </div>
+              <figure class="timeline-thumb">
+                <img src="images/journey-06-electronics.jpg" alt="Wiring diagram connecting Arduino Nano V3.0, DHT22 sensor, relay module, heating load, and 16x2 I2C LCD" class="lightbox-trigger" data-caption="Stage 06: Electronics Integration — Wiring Diagram (Arduino Nano, DHT22, Relay &amp; I2C LCD)" />
+              </figure>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker">07</div>
+            <div class="timeline-card card">
+              <div class="timeline-body">
+                <div class="timeline-meta">
+                  <span class="badge badge-outline">[Date TBD]</span>
+                  <span class="status-pill status-reported">Stage Documented</span>
+                </div>
+                <h3>Final Prototype</h3>
+                <p>
+                  The Smart Egg Incubator prototype was developed by integrating the mechanical structure and electronic control system. The system uses an Arduino Nano as the main controller, a DHT22 sensor to monitor temperature and humidity, and a 16×2 LCD display to show real-time readings. A relay module is used to control the heating bulb automatically, while a buzzer provides alerts when required.
+                </p>
+                <p>
+                  The prototype is designed to maintain suitable temperature and humidity conditions for egg incubation. During testing, the LCD displayed temperature, humidity, and heater status, demonstrating the monitoring and control functions of the system.
+                </p>
+                <p>
+                  The project helped us understand electronic integration, temperature control, sensor interfacing, and practical fabrication.
+                </p>
+                <h4 class="timeline-subhead">Future Improvements:</h4>
+                <ul class="timeline-list">
+                  <li>Automatic egg-turning mechanism.</li>
+                  <li>Wi-Fi-based monitoring through a mobile phone.</li>
+                  <li>Improved temperature and humidity accuracy.</li>
+                  <li>Automatic humidity control.</li>
+                  <li>Power failure alert and backup supply.</li>
+                </ul>
+                <p style="margin-top: 0.75rem;">
+                  The final prototype provides a foundation for developing a more advanced and fully automated Smart Egg Incubator.
+                </p>
+                <div class="callout-note">
+                  <strong>Implemented (Verified in Source Code) vs. Proposed Features:</strong> Firmware temperature hysteresis (<code>36.5 °C</code> ON / <code>37.5 °C</code> OFF), <code>NaN</code> sensor fail-safe heater shutdown, <code>16×2 I2C LCD</code> formatting (<code>Temp:&lt;t&gt;°C</code> / <code>H:&lt;h&gt;% Heat:ON/OFF</code>), and high-temperature buzzer alert (<code>2000 Hz</code> at <code>&ge; 37.5 °C</code>) are <strong>Verified</strong> in <code>code/smart_egg_incubator.ino</code>. Low-temperature and sensor-fault buzzer alerts are <em>Not Implemented</em> in the current sketch, and the items under <em>Future Improvements</em> are proposed future upgrades.
+                </div>
+              </div>
+              <figure class="timeline-thumb">
+                <img src="images/journey-07-final.jpg" alt="Completed Smart Egg Incubator prototype with closed enclosure, transparent viewing window, and top-mounted electronics" class="lightbox-trigger" style="object-position: center 65%;" data-caption="Stage 07: Final Prototype — Closed unit with viewing window &amp; active control panel" />
+              </figure>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================
+         4. MECHANICAL DESIGN & CAD
+         ========================= -->
+    <section id="mechanical-design" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">04 · Enclosure &amp; Fabrication</span>
+          <h2>Mechanical Design &amp; CAD</h2>
+          <p class="section-lead">
+            Structural layout, enclosure dimensions, component mounting, and fabrication documentation for the incubator chamber.
+          </p>
+        </div>
+
+        <div class="callout-warning-soft">
+          <strong>Reported Enclosure Footprint:</strong> Approximately <code>45 × 45 cm</code> <em>(subject to final physical measurement confirmation; chamber height, wall thickness, and vent dimensions marked TBD below)</em>.
+        </div>
+
+        <!-- Mechanical Spec Placeholders -->
+        <div class="grid-3 mech-specs">
+          <article class="card">
+            <h3>Enclosure Dimensions</h3>
+            <p class="mono-note">Reported: ~45 × 45 cm × [Height TBD]</p>
+            <p>[Placeholder: Add verified external and internal L × W × H measurements, wall thickness, and door opening size.]</p>
+          </article>
+
+          <article class="card">
+            <h3>Materials Used</h3>
+            <p class="mono-note">Status: [Material Spec TBD]</p>
+            <p>[Placeholder: List box panel material (e.g., plywood, acrylic, foam-board/insulation), fasteners, mesh/tray material, and viewing window details.]</p>
+          </article>
+
+          <article class="card">
+            <h3>Fabrication Process</h3>
+            <p class="mono-note">Location: Makerspace Lab</p>
+            <p>[Placeholder: Document cutting, drilling, laser-cutting/carpentry methods, sealing joints, and panel assembly steps.]</p>
+          </article>
+
+          <article class="card">
+            <h3>Egg Tray Design</h3>
+            <p class="mono-note">Reported Capacity: 20 eggs (Manual turn)</p>
+            <p>[Placeholder: Describe tray dimensions, slot/mesh geometry, elevation above base, and clearance for manual turning of eggs.]</p>
+          </article>
+
+          <article class="card">
+            <h3>Fan Placement</h3>
+            <p class="mono-note">Airflow: [Position &amp; Orientation TBD]</p>
+            <p>[Placeholder: Specify fan mounting location relative to heating bulbs and egg tray to circulate warm air uniformly without direct draft damage.]</p>
+          </article>
+
+          <article class="card">
+            <h3>Bulb Mounting &amp; Internal Layout</h3>
+            <p class="mono-note">Heaters: 2 × 60 W Bulb Holders</p>
+            <p>[Placeholder: Document bulb holder mounting height, spacing from enclosure walls/eggs, DHT22 sensor probe position, and water tray placement.]</p>
+          </article>
+        </div>
+
+        <!-- Mechanical & CAD Image Gallery -->
+        <div class="subsection-title-row">
+          <h3>CAD &amp; Mechanical Image Gallery</h3>
+          <span class="status-pill status-reported">SolidWorks CAD &amp; Build Photos · Click to Enlarge</span>
+        </div>
+
+        <div class="gallery-grid gallery-grid-3">
+          <figure class="gallery-card">
+            <img src="images/cad-enclosure-sketch.jpg" alt="SolidWorks 2D sketch showing 45.00 cm square incubator enclosure profile" class="lightbox-trigger" data-caption="CAD Sketch: Enclosure Footprint (45.00 × 45.00 cm profile in SolidWorks)" />
+            <figcaption>
+              <strong>CAD Design – Enclosure 2D Sketch (45 × 45)</strong>
+              <span><code>images/cad-enclosure-sketch.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/cad-enclosure-overview.jpg" alt="SolidWorks 3D extruded incubator box model showing 45.00 ±0.13 dimension" class="lightbox-trigger" data-caption="CAD Design: 3D Enclosure Overview (45.00 ±0.13 in SolidWorks)" />
+            <figcaption>
+              <strong>CAD Design – 3D Enclosure Box</strong>
+              <span><code>images/cad-enclosure-overview.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/cad-egg-tray.jpg" alt="SolidWorks CAD model of the green egg tray and bottom profile" class="lightbox-trigger" data-caption="CAD Design: Egg Tray Model &amp; Bottom Profile (SolidWorks)" />
+            <figcaption>
+              <strong>CAD Design – Egg Tray</strong>
+              <span><code>images/cad-egg-tray.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/cad-axial-fan.jpg" alt="SolidWorks CAD model of 120 mm 7-blade axial circulation fan" class="lightbox-trigger" data-caption="CAD Design: 120 mm Axial Circulation Fan (SolidWorks)" />
+            <figcaption>
+              <strong>CAD Design – 120 mm Axial Fan</strong>
+              <span><code>images/cad-axial-fan.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/cad-buzzer.jpg" alt="SolidWorks CAD model of 30 mm panel-mount buzzer with leads" class="lightbox-trigger" data-caption="CAD Design: 30 mm Buzzer Reference Model (SolidWorks)" />
+            <figcaption>
+              <strong>CAD Design – 30 mm Buzzer</strong>
+              <span><code>images/cad-buzzer.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/cad-full-assembly.jpg" alt="SolidWorks full assembly of the incubator enclosure, egg tray, and top-mounted electronics" class="lightbox-trigger" data-caption="CAD Assembly: Internal Egg Tray &amp; Top-Mounted Electronics Layout (SolidWorks)" />
+            <figcaption>
+              <strong>CAD Assembly – Internal Layout</strong>
+              <span><code>images/cad-full-assembly.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/journey-04-fabrication.jpg" alt="Team members fabricating the incubator enclosure in the Makerspace" class="lightbox-trigger" style="object-position: center 62%;" data-caption="Fabrication Process: Makerspace Box Assembly" />
+            <figcaption>
+              <strong>Fabrication Process</strong>
+              <span><code>images/journey-04-fabrication.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/hero-prototype.jpg" alt="Internal chamber view showing heating bulb, wooden tray supports, and 6 eggs in the green tray" class="lightbox-trigger" style="object-position: center 78%;" data-caption="Internal Assembly: Heating Bulb, Supports &amp; Egg Tray" />
+            <figcaption>
+              <strong>Internal Chamber Assembly</strong>
+              <span><code>images/hero-prototype.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/journey-07-final.jpg" alt="Completed closed incubator housing with front viewing window and top control panel" class="lightbox-trigger" style="object-position: center 65%;" data-caption="Mechanical Assembly: Closed Housing &amp; Viewing Window" />
+            <figcaption>
+              <strong>Final Enclosure Assembly</strong>
+              <span><code>images/journey-07-final.jpg</code></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         5. ELECTRONICS & CONTROL LOGIC
+         ========================= -->
+    <section id="electronics-control" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">05 · Hardware &amp; Firmware Logic</span>
+          <h2>Electronics &amp; Control Logic</h2>
+          <p class="section-lead">
+            Verified hardware wiring, temperature threshold hysteresis control, buzzer alert logic, DHT22 sensor error handling, LCD display behavior, and Arduino Nano source code.
+          </p>
+        </div>
+
+        <!-- Electronics Subsystems Grid -->
+        <div class="grid-3 electronics-grid">
+          <article class="card">
+            <h4>Arduino Nano</h4>
+            <p>Central microcontroller running 9600-baud Serial diagnostics and a 2000 ms control loop: <code>D2</code> (DHT22), <code>D9</code> (Relay), <code>D10</code> (Buzzer), and <code>A4/A5</code> (I2C LCD).</p>
+          </article>
+          <article class="card">
+            <h4>DHT22 Sensor</h4>
+            <p>Digital temperature and humidity sensor interfaced via <code>DHT.h</code> (<code>DHTTYPE = DHT22</code>) on digital pin <code>D2</code>, sampled every 2 seconds.</p>
+          </article>
+          <article class="card">
+            <h4>Relay Module</h4>
+            <p>1-channel 5 V relay module (<code>SRD-05VDC-SL-C</code>) driven on digital pin <code>D9</code> with Active-LOW logic (<code>RELAY_ON = LOW</code>, <code>RELAY_OFF = HIGH</code>).</p>
+          </article>
+          <article class="card">
+            <h4>Heating Bulbs</h4>
+            <p>Primary thermal sources (reported 2 × 60 W / 120 W nominal configuration, or single 60 W bulb load) switched via the 1-channel relay module.</p>
+          </article>
+          <article class="card">
+            <h4>16×2 I2C LCD</h4>
+            <p>Controlled with <code>hd44780_I2Cexp</code> (auto-detected I2C address). Displays <code>"INCUBATOR"</code> at boot, then <code>Temp:&lt;t&gt;°C</code> and <code>H:&lt;h&gt;% Heat:ON/OFF</code>.</p>
+          </article>
+          <article class="card">
+            <h4>Buzzer</h4>
+            <p>Connected to digital pin <code>D10</code>; outputs a continuous <code>2000 Hz</code> tone via <code>tone(BUZZER_PIN, 2000)</code> when <code>temp &gt;= 37.5 °C</code> and stops via <code>noTone()</code> below <code>37.5 °C</code>.</p>
+          </article>
+          <article class="card">
+            <h4>Circulation Fan</h4>
+            <p>Provides internal air movement to distribute heat evenly across the egg tray (powered directly from DC supply; not software-switched in sketch).</p>
+          </article>
+          <article class="card">
+            <h4>Power Supply &amp; Buck Converter</h4>
+            <p>A <strong>12 V DC power supply</strong> feeds a <strong>12 V-to-5 V DC-DC buck converter</strong> to power the 5 V logic rail (Arduino Nano, LCD, sensor, relay coil), alongside mains AC supply for the heating bulb.</p>
+          </article>
+          <article class="card">
+            <h4>Wiring &amp; Connections</h4>
+            <p>Verified GPIO mapping: <code>D2</code> → DHT22, <code>D9</code> → Relay IN, <code>D10</code> → Buzzer (+), <code>A4/A5</code> → I2C LCD <code>SDA/SCL</code>, with insulated AC bulb load wiring.</p>
+          </article>
+        </div>
+
+        <!-- Verified Temperature Control Logic & Buzzer -->
+        <div class="grid-2 control-logic-row">
+          <article class="card">
+            <div class="card-header-row">
+              <h3>Temperature Control Logic</h3>
+              <span class="status-pill status-reported">Verified in Source Code</span>
+            </div>
+            <p>
+              Verified in <code>code/smart_egg_incubator.ino</code> using <code>HEATER_ON_TEMP = 36.5</code> and <code>HEATER_OFF_TEMP = 37.5</code> with boolean state latching (<code>heaterOn</code>) and Active-LOW relay output on pin <code>D9</code>:
+            </p>
+            <ul class="logic-list">
+              <li>
+                <span class="logic-cond">T &le; 36.5 °C</span>
+                <span><strong>Heater ON (Verified):</strong> Sets <code>heaterOn = true</code> and writes <code>RELAY_ON</code> (<code>LOW</code>) to pin <code>D9</code>.</span>
+              </li>
+              <li>
+                <span class="logic-cond">36.5 °C &lt; T &lt; 37.5 °C</span>
+                <span><strong>Hold Previous State (Verified):</strong> Neither branch executes, so <code>heaterOn</code> retains its previous state across the 1.0 °C hysteresis band.</span>
+              </li>
+              <li>
+                <span class="logic-cond">T &ge; 37.5 °C</span>
+                <span><strong>Heater OFF (Verified):</strong> Sets <code>heaterOn = false</code> and writes <code>RELAY_OFF</code> (<code>HIGH</code>) to pin <code>D9</code>.</span>
+              </li>
+              <li>
+                <span class="logic-cond">NaN / Read Error</span>
+                <span><strong>Fail-Safe OFF (Verified):</strong> If <code>isnan(temp) || isnan(hum)</code>, sets <code>heaterOn = false</code> and writes <code>RELAY_OFF</code> (<code>HIGH</code>) before returning.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header-row">
+              <h3>Buzzer Control Logic</h3>
+              <span class="status-pill status-reported">Verified in Source Code</span>
+            </div>
+            <p>
+              Verified on digital pin <code>D10</code> using Arduino's <code>tone()</code> and <code>noTone()</code> functions in <code>code/smart_egg_incubator.ino</code>:
+            </p>
+            <div class="table-responsive">
+              <table class="data-table" style="min-width: 100%;">
+                <thead>
+                  <tr>
+                    <th>Alert Condition</th>
+                    <th>Code Behavior</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>High-Temperature Alert (<code>temp &ge; 37.5 °C</code>)</td>
+                    <td><code>tone(BUZZER_PIN, 2000)</code> on <code>D10</code></td>
+                    <td><span class="pill-on">Verified</span></td>
+                  </tr>
+                  <tr>
+                    <td>Low-Temperature Alert (<code>temp &le; 36.5 °C</code>)</td>
+                    <td>Silent (<code>noTone(BUZZER_PIN)</code>)</td>
+                    <td><span class="badge badge-neutral">Not Implemented</span></td>
+                  </tr>
+                  <tr>
+                    <td>DHT22 Sensor Disconnection</td>
+                    <td>No alarm; writes <code>digitalWrite(BUZZER_PIN, LOW)</code></td>
+                    <td><span class="badge badge-neutral">Not Implemented</span></td>
+                  </tr>
+                  <tr>
+                    <td>Invalid (<code>NaN</code>) Readings</td>
+                    <td>No alarm; writes <code>digitalWrite(BUZZER_PIN, LOW)</code></td>
+                    <td><span class="badge badge-neutral">Not Implemented</span></td>
+                  </tr>
+                  <tr>
+                    <td>Output Mode</td>
+                    <td>Continuous <code>2000 Hz</code> tone while <code>temp &ge; 37.5 °C</code></td>
+                    <td><span class="pill-on">Verified</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <!-- Temperature Control Table -->
+        <div class="card table-card" style="margin-bottom: 1.75rem;">
+          <div class="card-header-row">
+            <h3>Temperature Control Logic Table</h3>
+            <span class="status-pill status-reported">Verified Thresholds</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Condition / Chamber Temperature</th>
+                  <th><code>heaterOn</code> State</th>
+                  <th>Relay Pin <code>D9</code> &amp; Bulb</th>
+                  <th>Buzzer Pin <code>D10</code> &amp; Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>temp &le; 36.5 °C</code></td>
+                  <td><span class="pill-on">true (ON)</span></td>
+                  <td><code>LOW</code> → Bulb Energized</td>
+                  <td><code>noTone()</code> (Silent) — Heating chamber up toward setpoint.</td>
+                </tr>
+                <tr>
+                  <td><code>36.5 °C &lt; temp &lt; 37.5 °C</code></td>
+                  <td><span class="pill-hold">Previous State</span></td>
+                  <td>Holds Prior State</td>
+                  <td><code>noTone()</code> (Silent) — 1.0 °C hysteresis prevents relay chatter.</td>
+                </tr>
+                <tr>
+                  <td><code>temp &ge; 37.5 °C</code></td>
+                  <td><span class="pill-off">false (OFF)</span></td>
+                  <td><code>HIGH</code> → Bulb De-energized</td>
+                  <td><code>tone(BUZZER_PIN, 2000)</code> — Continuous 2 kHz alert at upper limit.</td>
+                </tr>
+                <tr>
+                  <td><code>isnan(temp) || isnan(hum)</code></td>
+                  <td><span class="pill-off">false (OFF)</span></td>
+                  <td><code>HIGH</code> → Fail-Safe OFF</td>
+                  <td>LCD shows <code>"Sensor Error / Check DHT22"</code>; calls <code>digitalWrite(LOW)</code> (should use <code>noTone()</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sensor Error Handling & LCD Verification -->
+        <div class="grid-2 control-logic-row">
+          <article class="card">
+            <div class="card-header-row">
+              <h3>Sensor Error Handling (DHT22)</h3>
+              <span class="status-pill status-reported">Verified · 1 Bug Noted</span>
+            </div>
+            <ul class="check-list">
+              <li><strong><code>NaN</code> Reading Check (Verified):</strong> Immediately checks <code>if (isnan(temp) || isnan(hum))</code> after reading the DHT22 on <code>D2</code>.</li>
+              <li><strong>Heater Fail-Safe Shutdown (Verified):</strong> Forces <code>heaterOn = false</code> and <code>digitalWrite(RELAY_PIN, RELAY_OFF)</code> (<code>HIGH</code>), prints <code>"Sensor Error"</code> / <code>"Check DHT22"</code> on the LCD, delays <code>2000 ms</code>, and returns early.</li>
+              <li><strong>Safety Bug Identified:</strong> The error block uses <code>digitalWrite(BUZZER_PIN, LOW)</code> instead of <code>noTone(BUZZER_PIN)</code>. If the buzzer was active at <code>temp &ge; 37.5 °C</code> when the sensor disconnected, <code>tone()</code> continues running on the hardware timer.</li>
+            </ul>
+            <div class="callout-note">
+              <strong>Recommended Fix:</strong> Replace <code>digitalWrite(BUZZER_PIN, LOW);</code> inside the <code>isnan()</code> block with <code>noTone(BUZZER_PIN);</code> (or an intentional intermittent fault beep) and consider setting a separate high-temp alarm threshold (e.g., <code>&ge; 38.5 °C</code>) above <code>HEATER_OFF_TEMP</code>.
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header-row">
+              <h3>16×2 I2C LCD Display Output</h3>
+              <span class="status-pill status-reported">Verified in Source Code &amp; Photo</span>
+            </div>
+            <p>
+              Verified in <code>setup()</code> and <code>loop()</code> using <code>hd44780_I2Cexp</code> (16×2, auto-detected I2C address): displays <code>"INCUBATOR"</code> for <code>1500 ms</code> at startup, then refreshes every <code>2000 ms</code>:
+            </p>
+            <div class="callout-note" style="font-family: var(--font-mono);">
+              Line 1: <strong>Temp:37.4°C</strong> (uses <code>lcd.write((uint8_t)223)</code> for °)<br />
+              Line 2: <strong>H:35% Heat:OFF</strong> (or <code>Heat:ON </code>)<br />
+              Fault : <strong>Sensor Error</strong> / <strong>Check DHT22</strong>
+            </div>
+            <p style="margin-top: 0.85rem;">
+              <strong>Verification Note:</strong> Confirmed both in <code>code/smart_egg_incubator.ino</code> and visually in the Stage 05 prototype photograph.
+            </p>
+          </article>
+        </div>
+
+        <!-- Wiring Diagram & Electronics Photos -->
+        <div class="subsection-title-row">
+          <h3>Wiring Diagram &amp; Electronics Photographs</h3>
+          <span class="status-pill status-reported">Prototype Wiring &amp; Hardware</span>
+        </div>
+        <div class="grid-2">
+          <figure class="gallery-card">
+            <img src="images/journey-06-electronics.jpg" alt="Wiring diagram connecting Arduino Nano V3.0, DHT22 sensor, relay module, heating load, and 16x2 I2C LCD" class="lightbox-trigger" data-caption="Wiring &amp; Circuit Diagram — Arduino Nano, DHT22, Relay Module &amp; 16×2 I2C LCD" />
+            <figcaption>
+              <strong>Wiring Diagram &amp; Pinout Schematic</strong>
+              <span><code>images/journey-06-electronics.jpg</code></span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="images/journey-05-installation.jpg" alt="Top-mounted Arduino Nano, 1-channel relay module, buck converter, buzzer, and active 16x2 I2C LCD" class="lightbox-trigger" data-caption="Top Control Assembly — Arduino Nano, 1-Ch Relay, Buck Converter, Buzzer &amp; 16×2 LCD (Temp:37.4°C / H:35% Heat:OFF)" />
+            <figcaption>
+              <strong>Electronics &amp; Relay Assembly Photo</strong>
+              <span><code>images/journey-05-installation.jpg</code></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- =========================
+             ARDUINO CODE SECTION
+             ========================= -->
+        <div id="arduino-code" class="code-section-wrapper">
+          <div class="subsection-title-row">
+            <h3>Arduino Code Documentation</h3>
+            <span class="status-pill status-reported">Verified Source Code</span>
+          </div>
+
+          <div class="callout-note">
+            <strong>Verified Firmware Source:</strong> Below is the verified Arduino Nano sketch saved in <code>code/smart_egg_incubator.ino</code> (cleaned for syntax: duplicate paste, stray line-wrap in <code>lcd.print("C      ")</code>, and missing closing brace at end of <code>loop()</code> fixed without altering control logic).
+          </div>
+
+          <div class="code-viewer">
+            <div class="code-toolbar">
+              <div class="code-file-info">
+                <span class="code-dot red"></span>
+                <span class="code-dot amber"></span>
+                <span class="code-dot green"></span>
+                <span class="code-filename">code/smart_egg_incubator.ino</span>
+              </div>
+              <button type="button" class="btn-copy" id="copyCodeBtn" aria-label="Copy Arduino code to clipboard">
+                Copy Code
+              </button>
+            </div>
+            <pre class="code-pre"><code id="arduinoCodeBlock" class="language-arduino">// Smart Egg Incubator — Arduino Nano Controller
+// Team No. 12 | Sanjivani University | Academic Year 2026-2027
+
+#include &lt;Wire.h&gt;
+#include &lt;hd44780.h&gt;
+#include &lt;hd44780ioClass/hd44780_I2Cexp.h&gt;
+#include &lt;DHT.h&gt;
+
+#define DHTPIN     2
+#define DHTTYPE    DHT22
+#define RELAY_PIN  9
+#define BUZZER_PIN 10
+
+// Most relay modules turn ON with a LOW signal.
+// Depending on the relay test, these may need to be reversed.
+#define RELAY_ON   LOW
+#define RELAY_OFF  HIGH
+
+const float HEATER_ON_TEMP  = 36.5;
+const float HEATER_OFF_TEMP = 37.5;
+
+DHT dht(DHTPIN, DHTTYPE);
+hd44780_I2Cexp lcd;
+bool heaterOn = false;
+
+void setup() {
+  Serial.begin(9600);
+  digitalWrite(RELAY_PIN, RELAY_OFF);
+  pinMode(RELAY_PIN, OUTPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+
+  dht.begin();
+  lcd.begin(16, 2);
+  lcd.backlight();
+  lcd.print("INCUBATOR");
+  delay(1500);
+  lcd.clear();
+}
+
+void loop() {
+  float temp = dht.readTemperature();
+  float hum  = dht.readHumidity();
+
+  if (isnan(temp) || isnan(hum)) {
+    heaterOn = false;
+    digitalWrite(RELAY_PIN, RELAY_OFF);
+    digitalWrite(BUZZER_PIN, LOW);
+    lcd.setCursor(0, 0);
+    lcd.print("Sensor Error    ");
+    lcd.setCursor(0, 1);
+    lcd.print("Check DHT22     ");
+    delay(2000);
+    return;
+  }
+
+  if (temp &lt;= HEATER_ON_TEMP) {
+    heaterOn = true;
+  } else if (temp &gt;= HEATER_OFF_TEMP) {
+    heaterOn = false;
+  }
+
+  digitalWrite(RELAY_PIN, heaterOn ? RELAY_ON : RELAY_OFF);
+
+  // Activate the buzzer when the temperature is too high.
+  if (temp &gt;= HEATER_OFF_TEMP) {
+    tone(BUZZER_PIN, 2000);
+  } else {
+    noTone(BUZZER_PIN);
+  }
+
+  lcd.setCursor(0, 0);
+  lcd.print("Temp:");
+  lcd.print(temp, 1);
+  lcd.write((uint8_t)223);
+  lcd.print("C      ");
+
+  lcd.setCursor(0, 1);
+  lcd.print("H:");
+  lcd.print(hum, 0);
+  lcd.print("% Heat:");
+  lcd.print(heaterOn ? "ON " : "OFF");
+
+  Serial.print("Temp: ");
+  Serial.print(temp);
+  Serial.print(" C | Humidity: ");
+  Serial.print(hum);
+  Serial.print("% | Heater: ");
+  Serial.println(heaterOn ? "ON" : "OFF");
+
+  delay(2000);
+}</code></pre>
+          </div>
+
+          <!-- Verified Code Explanations -->
+          <div class="grid-2 code-explanations">
+            <article class="card">
+              <h4>Sensor Reading Logic (Verified)</h4>
+              <p>Uses <code>DHT.h</code> (<code>DHTTYPE = DHT22</code>) on pin <code>D2</code> with a <code>2000 ms</code> loop delay. Checks <code>isnan(temp) || isnan(hum)</code>; on read failure, sets <code>heaterOn = false</code>, writes <code>RELAY_OFF</code>, displays <code>"Sensor Error / Check DHT22"</code>, and returns early.</p>
+            </article>
+            <article class="card">
+              <h4>Relay Control Logic (Verified)</h4>
+              <p>Drives pin <code>D9</code> using Active-LOW definitions (<code>RELAY_ON = LOW</code>, <code>RELAY_OFF = HIGH</code>) and pre-loads <code>HIGH</code> before <code>pinMode(OUTPUT)</code>. Turns heater ON at <code>&le; 36.5 °C</code>, OFF at <code>&ge; 37.5 °C</code>, and retains <code>heaterOn</code> in between.</p>
+            </article>
+            <article class="card">
+              <h4>LCD Display Logic (Verified)</h4>
+              <p>Uses <code>hd44780_I2Cexp</code> (16×2, auto-detected I2C address). Shows <code>"INCUBATOR"</code> for <code>1500 ms</code> at boot, then prints <code>Temp:&lt;t&gt;°C</code> on Row 0 and <code>H:&lt;h&gt;% Heat:ON /OFF</code> on Row 1 every 2 seconds, plus 9600-baud Serial output.</p>
+            </article>
+            <article class="card">
+              <h4>Buzzer Logic (Verified)</h4>
+              <p>Drives pin <code>D10</code> with a continuous <code>2000 Hz</code> tone (<code>tone(BUZZER_PIN, 2000)</code>) whenever <code>temp &ge; 37.5 °C</code>, and calls <code>noTone(BUZZER_PIN)</code> below <code>37.5 °C</code>. Low-temperature and sensor-fault alerts are not implemented.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         6. COMPONENT REGISTER
+         ========================= -->
+    <section id="components" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">06 · Bill of Materials</span>
+          <h2>Component Register</h2>
+          <p class="section-lead">
+            Hardware inventory and functional breakdown. Fields marked <code>[TBD]</code> should be updated once physical ratings and model numbers are confirmed.
+          </p>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-toolbar">
+            <label for="componentSearch" class="sr-only">Filter components</label>
+            <input
+              type="search"
+              id="componentSearch"
+              class="search-input"
+              placeholder="Filter components by name, spec, or status..."
+              aria-label="Filter component register"
+            />
+            <span class="table-count" id="componentCount">12 components listed</span>
+          </div>
+
+          <div class="table-responsive">
+            <!-- EDIT HERE: Update Quantity, Specification, Function, and Status as confirmed -->
+            <table class="data-table" id="componentTable">
+              <thead>
+                <tr>
+                  <th>Component Name</th>
+                  <th>Quantity</th>
+                  <th>Specification</th>
+                  <th>Function</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Arduino Nano</strong></td>
+                  <td>1</td>
+                  <td>ATmega328P microcontroller board, 5 V logic (<code>D2</code>, <code>D9</code>, <code>D10</code>, <code>A4/A5</code>)</td>
+                  <td>Reads DHT22 sensor and controls relay, 16×2 I2C LCD, and buzzer</td>
+                  <td><span class="badge badge-teal">Verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>DHT22 Sensor</strong></td>
+                  <td>1</td>
+                  <td>Digital Temperature &amp; Relative Humidity sensor on pin <code>D2</code> (<code>DHT.h</code>)</td>
+                  <td>Monitors chamber temperature (°C) and relative humidity (%RH)</td>
+                  <td><span class="badge badge-teal">Verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>1-Channel Relay Module</strong></td>
+                  <td>1</td>
+                  <td>1-channel 5 V relay module (<code>SRD-05VDC-SL-C</code>) on pin <code>D9</code>, Active-LOW</td>
+                  <td>Electrically switches the heating bulb circuit from Arduino signal</td>
+                  <td><span class="badge badge-teal">Verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Heating Bulbs</strong></td>
+                  <td>2</td>
+                  <td>60 W incandescent bulbs each (120 W total nominal load) <em>[Base type TBD]</em></td>
+                  <td>Provides controlled thermal energy inside the incubator chamber</td>
+                  <td><span class="badge badge-teal">Reported</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Bulb Holders</strong></td>
+                  <td>2</td>
+                  <td>Heat-resistant bulb sockets <em>[Ceramic/porcelain &amp; base type TBD]</em></td>
+                  <td>Securely mounts and powers the two 60 W heating bulbs</td>
+                  <td><span class="badge badge-outline">Spec TBD</span></td>
+                </tr>
+                <tr>
+                  <td><strong>16×2 I2C LCD Display</strong></td>
+                  <td>1</td>
+                  <td>16×2 character LCD with I2C backpack (<code>hd44780_I2Cexp</code>, auto-address on <code>A4/A5</code>)</td>
+                  <td>Displays live temperature, humidity, and heating control status</td>
+                  <td><span class="badge badge-teal">Verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Buzzer</strong></td>
+                  <td>1</td>
+                  <td>Audible buzzer on pin <code>D10</code> driven at <code>2000 Hz</code> via <code>tone()</code></td>
+                  <td>Provides continuous audible alert when chamber temperature &ge; <code>37.5 °C</code></td>
+                  <td><span class="badge badge-teal">Verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Circulation Fan</strong></td>
+                  <td>1</td>
+                  <td>Chamber air circulation fan <em>[Size mm, DC voltage &amp; current TBD]</em></td>
+                  <td>Circulates warm air to improve chamber temperature uniformity</td>
+                  <td><span class="badge badge-outline">Spec TBD</span></td>
+                </tr>
+                <tr>
+                  <td><strong>12 V Power Supply &amp; Buck Converter</strong></td>
+                  <td>1 + 1</td>
+                  <td>12 V DC adapter + 12 V-to-5 V DC-DC buck converter (plus AC bulb mains lead)</td>
+                  <td>Supplies 12 V and regulated 5 V DC power to controller, LCD, relay, and sensor</td>
+                  <td><span class="badge badge-teal">Reported</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Incubator Enclosure</strong></td>
+                  <td>1</td>
+                  <td>Reported ~45 × 45 cm footprint <em>[Height, material &amp; insulation TBD]</em></td>
+                  <td>Provides an enclosed thermal chamber for incubation</td>
+                  <td><span class="badge badge-outline">Confirm Dim.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Egg Tray</strong></td>
+                  <td>1</td>
+                  <td>Reported 20-egg capacity tray (6 eggs in reported trial) <em>[Material TBD]</em></td>
+                  <td>Supports eggs inside chamber for manual turning</td>
+                  <td><span class="badge badge-teal">Reported</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Water Tray &amp; Wiring</strong></td>
+                  <td>1 set</td>
+                  <td>Manual water container + jumper wires, AC cable, terminals <em>[Gauge TBD]</em></td>
+                  <td>Manual humidity management and insulated electrical interconnection</td>
+                  <td><span class="badge badge-outline">Spec TBD</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         7. TESTING & RESULTS
+         ========================= -->
+    <section id="testing-results" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">07 · Verification &amp; Trial Log</span>
+          <h2>Testing &amp; Results</h2>
+          <p class="section-lead">
+            Structured verification categories and editable log templates. All numerical results and trial outcomes are left as placeholders until verified test measurements are recorded.
+          </p>
+        </div>
+
+        <!-- 8 Test Categories Overview + Filter -->
+        <div class="filter-bar" role="tablist" aria-label="Filter test categories">
+          <button type="button" class="filter-pill is-active" data-test-filter="all">All 8 Categories</button>
+          <button type="button" class="filter-pill" data-test-filter="temp-monitoring">Temperature Monitoring</button>
+          <button type="button" class="filter-pill" data-test-filter="sensor-comparison">Sensor Comparison</button>
+          <button type="button" class="filter-pill" data-test-filter="bulb-switching">Bulb Switching</button>
+          <button type="button" class="filter-pill" data-test-filter="uniformity">Temperature Uniformity</button>
+          <button type="button" class="filter-pill" data-test-filter="lcd-display">LCD Display</button>
+          <button type="button" class="filter-pill" data-test-filter="fan-operation">Fan Operation</button>
+          <button type="button" class="filter-pill" data-test-filter="buzzer">Buzzer</button>
+          <button type="button" class="filter-pill" data-test-filter="final-observation">Final Observation</button>
+        </div>
+
+        <div class="grid-4 test-category-grid">
+          <article class="card test-cat-card" data-category="temp-monitoring">
+            <h4>1. Temperature Monitoring</h4>
+            <p>Verify continuous DHT22 temperature &amp; humidity logging over time without dropouts.</p>
+          </article>
+          <article class="card test-cat-card" data-category="sensor-comparison">
+            <h4>2. Sensor Comparison</h4>
+            <p>Compare DHT22 readings against a calibrated reference thermometer inside the chamber.</p>
+          </article>
+          <article class="card test-cat-card" data-category="bulb-switching">
+            <h4>3. Bulb Switching</h4>
+            <p>Confirm relay engages bulbs at &le; 36.5°C and disengages at &ge; 37.5°C cleanly.</p>
+          </article>
+          <article class="card test-cat-card" data-category="uniformity">
+            <h4>4. Temperature Uniformity</h4>
+            <p>Check temperature variation across multiple tray positions with circulation fan running.</p>
+          </article>
+          <article class="card test-cat-card" data-category="lcd-display">
+            <h4>5. LCD Display</h4>
+            <p>Verify 16×2 I2C LCD contrast, readability, refresh rate, and status labels.</p>
+          </article>
+          <article class="card test-cat-card" data-category="fan-operation">
+            <h4>6. Fan Operation</h4>
+            <p>Confirm smooth airflow direction, noise level, and steady power delivery.</p>
+          </article>
+          <article class="card test-cat-card" data-category="buzzer">
+            <h4>7. Buzzer</h4>
+            <p>Verify audible output when programmed alarm conditions are triggered.</p>
+          </article>
+          <article class="card test-cat-card" data-category="final-observation">
+            <h4>8. Final Prototype Observation</h4>
+            <p>Overall enclosure stability, manual egg turning access, and 6-egg trial observations.</p>
+          </article>
+        </div>
+
+        <!-- Recorded Test Results Log Table -->
+        <div class="card table-card">
+          <div class="card-header-row">
+            <h3>Verification Test Log</h3>
+            <span class="status-pill status-reported">Recorded Logs · 2026-11-27</span>
+          </div>
+          <p class="table-hint">
+            Recorded prototype verification entries from <code>2026-11-27</code>. Tests requiring repeat checks or missing acceptance criteria remain marked <strong>Pending</strong>.
+          </p>
+          <div class="table-responsive">
+            <table class="data-table" id="testLogTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Test Name</th>
+                  <th>Sensor Reading</th>
+                  <th>Reference Reading</th>
+                  <th>Bulb State</th>
+                  <th>Observation</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-category="temp-monitoring">
+                  <td><code>2026-11-27</code></td>
+                  <td><strong>TEST 01 – Temperature Monitoring Test</strong></td>
+                  <td>36.9°C / 35% RH</td>
+                  <td>21°C / 51% RH</td>
+                  <td><span class="pill-on">ON</span></td>
+                  <td>DHT22 recorded a temperature of 36.9°C and humidity of 35% RH. Reference readings require rechecking due to a significant temperature difference.</td>
+                  <td><span class="pill-tbd">Pending</span></td>
+                </tr>
+                <tr data-category="sensor-comparison">
+                  <td><code>2026-11-27</code></td>
+                  <td><strong>TEST 02 – Sensor Comparison Test</strong></td>
+                  <td>36.9°C</td>
+                  <td>21°C</td>
+                  <td><span class="pill-on">ON</span></td>
+                  <td>A temperature difference of 15.9°C was recorded between the DHT22 and reference thermometer. Repeat comparison under the same conditions.</td>
+                  <td><span class="pill-tbd">Pending</span></td>
+                </tr>
+                <tr data-category="bulb-switching">
+                  <td><code>2026-11-27</code></td>
+                  <td><strong>TEST 03 – Bulb Switching Test</strong></td>
+                  <td>36.9°C</td>
+                  <td>Not recorded</td>
+                  <td><span class="pill-on">ON</span></td>
+                  <td>The heating bulb was observed ON at 36.9°C, which is within the programmed hysteresis band. Previous relay state was not recorded.</td>
+                  <td><span class="pill-tbd">Pending</span></td>
+                </tr>
+                <tr data-category="uniformity">
+                  <td><code>2026-11-27</code></td>
+                  <td><strong>TEST 04 – Temperature Uniformity Test</strong></td>
+                  <td>Left 36°C / Center 35°C / Right 36°C</td>
+                  <td>Not recorded</td>
+                  <td>Not recorded</td>
+                  <td>Temperature readings were recorded at three positions. The measured temperature spread was 1°C.</td>
+                  <td><span class="pill-tbd">Pending</span><br /><small>Uniformity acceptance criteria not specified.</small></td>
+                </tr>
+                <tr data-category="lcd-display">
+                  <td><code>2026-11-27</code></td>
+                  <td><strong>TEST 05 – LCD Display Test</strong></td>
+                  <td>36.9°C / 35% RH</td>
+                  <td>N/A</td>
+                  <td><span class="pill-on">ON</span></td>
+                  <td>Arduino code is configured to display temperature, humidity, and heater status on the 16×2 LCD. Actual display test result not separately recorded.</td>
+                  <td><span class="pill-tbd">Pending</span></td>
+                </tr>
+                <tr data-category="fan-operation">
+                  <td><code>2026-11-27</code></td>
+                  <td><strong>TEST 06 – Fan Operation Test</strong></td>
+                  <td>N/A</td>
+                  <td>N/A</td>
+                  <td>N/A</td>
+                  <td>Fan operation was tested and reported as working.</td>
+                  <td><span class="pill-on">Pass – Reported</span><br /><small>Based on reported observation.</small></td>
+                </tr>
+                <tr data-category="buzzer">
+                  <td><code>2026-11-27</code></td>
+                  <td><strong>TEST 07 – Buzzer Test</strong></td>
+                  <td>Trigger temperature not recorded</td>
+                  <td>N/A</td>
+                  <td>N/A</td>
+                  <td>Buzzer operation was reported as working. Actual activation at the programmed high-temperature threshold of 37.5°C was not documented.</td>
+                  <td><span class="pill-tbd">Pending</span></td>
+                </tr>
+                <tr data-category="final-observation">
+                  <td><code>2026-11-27</code></td>
+                  <td><strong>TEST 08 – Final Prototype Observation</strong></td>
+                  <td>36.9°C / 35% RH</td>
+                  <td>21°C</td>
+                  <td><span class="pill-on">ON</span></td>
+                  <td>Final prototype testing was reported with six eggs. Egg development and hatching outcomes were not provided.</td>
+                  <td><span class="pill-tbd">Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         8. SAFETY & MAINTENANCE
+         ========================= -->
+    <section id="safety-maintenance" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">08 · Lab &amp; Electrical Safety</span>
+          <h2>Safety &amp; Maintenance</h2>
+          <p class="section-lead">
+            Essential electrical, thermal, and operational precautions for building, testing, and maintaining the incubator prototype safely.
+          </p>
+        </div>
+
+        <div class="grid-2 safety-grid">
+          <article class="card safety-card">
+            <span class="safety-num">01</span>
+            <div>
+              <h3>Bulb Temperature &amp; Heat Precautions</h3>
+              <p>Two 60 W incandescent bulbs reach high surface temperatures. Maintain safe clearance from enclosure walls, wiring, plastic parts, and eggs, and avoid touching hot bulbs.</p>
+            </div>
+          </article>
+
+          <article class="card safety-card">
+            <span class="safety-num">02</span>
+            <div>
+              <h3>Electrical Insulation</h3>
+              <p>Fully insulate all AC mains splices, relay screw terminals, and exposed solder joints with heat-shrink tubing, terminal covers, or insulated enclosures to prevent shock or short circuits.</p>
+            </div>
+          </article>
+
+          <article class="card safety-card">
+            <span class="safety-num">03</span>
+            <div>
+              <h3>Secure Wiring</h3>
+              <p>Route and strain-relieve AC power cords and DC signal wires separately so cables cannot snag on the fan blades, contact hot bulbs, or pull loose during egg turning.</p>
+            </div>
+          </article>
+
+          <article class="card safety-card">
+            <span class="safety-num">04</span>
+            <div>
+              <h3>Relay Ratings</h3>
+              <p>Verify that the relay module's voltage and current rating comfortably exceeds the 120 W (2 × 60 W) bulb load, including cold-filament inrush current.</p>
+            </div>
+          </article>
+
+          <article class="card safety-card">
+            <span class="safety-num">05</span>
+            <div>
+              <h3>Proper Bulb Holders</h3>
+              <p>Use heat-resistant (preferably ceramic/porcelain) bulb holders firmly mounted to structural supports rather than suspended by power wires.</p>
+            </div>
+          </article>
+
+          <article class="card safety-card">
+            <span class="safety-num">06</span>
+            <div>
+              <h3>Ventilation &amp; Airflow</h3>
+              <p>Keep circulation fan intake/exhaust paths unobstructed and provide controlled ventilation openings to prevent stagnant hot zones and ensure fresh air exchange.</p>
+            </div>
+          </article>
+
+          <article class="card safety-card">
+            <span class="safety-num">07</span>
+            <div>
+              <h3>Safe Water Tray Placement</h3>
+              <p>Place the manual humidity water tray on a stable, level base well away from AC wiring, the relay module, Arduino Nano, and bulb sockets to avoid spills or condensation hazards.</p>
+            </div>
+          </article>
+
+          <article class="card safety-card">
+            <span class="safety-num">08</span>
+            <div>
+              <h3>Disconnect Power Before Maintenance</h3>
+              <p>Always unplug both the AC mains supply and DC adapter before opening electrical housings, adjusting wiring, cleaning, or servicing any internal hardware.</p>
+            </div>
+          </article>
+
+          <article class="card safety-card">
+            <span class="safety-num">09</span>
+            <div>
+              <h3>Supervised Operation</h3>
+              <p>As a student Makerspace prototype with AC heating bulbs, conduct extended runs under appropriate supervision and away from flammable materials.</p>
+            </div>
+          </article>
+
+          <article class="card safety-card">
+            <span class="safety-num">10</span>
+            <div>
+              <h3>Continuous Temperature Monitoring</h3>
+              <p>Cross-check LCD readings periodically with an independent reference thermometer during trials to catch sensor drift, stuck relays, or thermal anomalies early.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PHOTO GALLERY
+         ========================= -->
+    <section id="photo-gallery" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Visual Documentation</span>
+          <h2>Project Photo Gallery</h2>
+          <p class="section-lead">
+            Categorized visual archive of the Smart Egg Incubator build, CAD assembly, electronics, wiring, and testing. Click any card to view full size.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter gallery by category">
+          <button type="button" class="filter-pill is-active" data-gallery-filter="all">All Photos</button>
+          <button type="button" class="filter-pill" data-gallery-filter="initial">Initial Project Work</button>
+          <button type="button" class="filter-pill" data-gallery-filter="materials">Materials &amp; Components</button>
+          <button type="button" class="filter-pill" data-gallery-filter="fabrication">Fabrication</button>
+          <button type="button" class="filter-pill" data-gallery-filter="electronics">Electronics</button>
+          <button type="button" class="filter-pill" data-gallery-filter="wiring">Wiring</button>
+          <button type="button" class="filter-pill" data-gallery-filter="assembly">Assembly</button>
+          <button type="button" class="filter-pill" data-gallery-filter="testing">Testing</button>
+          <button type="button" class="filter-pill" data-gallery-filter="final">Final Prototype</button>
+        </div>
+
+        <div class="gallery-grid gallery-grid-4" id="photoGalleryGrid">
+          <figure class="gallery-card" data-category="initial">
+            <img src="images/journey-01-idea.jpg" alt="Smart Egg Incubator concept and problem identification overview" class="lightbox-trigger" data-caption="Initial Project Work – Problem &amp; Concept Overview" />
+            <figcaption>
+              <strong>Initial Project Work</strong>
+              <span>Concept &amp; Problem Overview</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="materials">
+            <img src="images/journey-03-materials.jpg" alt="Selected electronic components including Arduino Nano, LCD, relay, cooling fan, and 12 V power adapter" class="lightbox-trigger" data-caption="Materials &amp; Components – Controller Board, LCD, Fan &amp; 12 V Supply" />
+            <figcaption>
+              <strong>Materials &amp; Components</strong>
+              <span>Controller, Fan &amp; 12 V Adapter</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="fabrication">
+            <img src="images/journey-04-fabrication.jpg" alt="Team members fabricating the incubator enclosure in the Makerspace" class="lightbox-trigger" style="object-position: center 62%;" data-caption="Fabrication – Makerspace Box Enclosure Build" />
+            <figcaption>
+              <strong>Fabrication</strong>
+              <span>Makerspace Enclosure Build</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="electronics">
+            <img src="images/journey-05-installation.jpg" alt="Installed Arduino Nano, 1-channel relay module, buck converter, buzzer, and live 16x2 I2C LCD" class="lightbox-trigger" data-caption="Electronics – Top-Mounted Arduino Nano, Relay, Buck Converter, Buzzer &amp; LCD (Temp:37.4°C / H:35% Heat:OFF)" />
+            <figcaption>
+              <strong>Electronics</strong>
+              <span>Top Panel Control Hardware</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="wiring">
+            <img src="images/journey-06-electronics.jpg" alt="Circuit wiring diagram connecting Arduino Nano, DHT22, relay module, heating load, and 16x2 I2C LCD" class="lightbox-trigger" data-caption="Wiring – Arduino Nano, DHT22, Relay &amp; I2C LCD Schematic" />
+            <figcaption>
+              <strong>Wiring</strong>
+              <span>Circuit &amp; Pinout Schematic</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="assembly">
+            <img src="images/cad-full-assembly.jpg" alt="Full SolidWorks CAD assembly showing enclosure, egg tray, and top electronics" class="lightbox-trigger" data-caption="Assembly – Internal Egg Tray &amp; Top Mount CAD Layout" />
+            <figcaption>
+              <strong>Assembly</strong>
+              <span>Internal &amp; Top Mount Layout</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="testing">
+            <img src="images/hero-prototype.jpg" alt="Open incubator prototype running 6-egg heating trial with illuminated bulb and active top electronics" class="lightbox-trigger" style="object-position: center 78%;" data-caption="Testing – 6-Egg Active Heating &amp; Monitoring Trial" />
+            <figcaption>
+              <strong>Testing</strong>
+              <span>6-Egg Heating &amp; Sensor Trial</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="final">
+            <img src="images/journey-07-final.jpg" alt="Completed Smart Egg Incubator prototype with closed enclosure, front viewing window, and active LCD" class="lightbox-trigger" style="object-position: center 65%;" data-caption="Final Prototype – Closed Housing with Viewing Window &amp; Control Panel" />
+            <figcaption>
+              <strong>Final Prototype</strong>
+              <span>Completed Unit &amp; Window</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+<!-- =========================================================
+     9. ECONOMIC ANALYSIS, MARKET RESEARCH & CUSTOMER BENEFITS
+     ========================================================= -->
+<section id="economic-analysis" class="section section-light">
+  <div class="container">
+
+    <div class="section-header">
+      <span class="section-tag">09 · Business & Economic Feasibility</span>
+      <h2>Economic Analysis, Market Research & Customer Benefits</h2>
+      <p class="section-lead">
+        This section evaluates the estimated manufacturing cost, proposed
+        selling price, customer benefits, operating expenses, potential
+        savings and business opportunities of the Smart Egg Incubator.
+      </p>
+    </div>
+
+    <!-- IMPORTANT PROJECT STATUS NOTE -->
+    <div class="callout-warning-soft">
+      <strong>Prototype and Cost Assumptions:</strong>
+      This financial model is based on the proposed 20–30 egg product
+      configuration, manual egg turning and automatic humidity control.
+      The current project build log also contains earlier 6-egg trial
+      records and manual water-tray humidity management. Confirm the
+      final hardware configuration and update earlier project records
+      before presenting these features as tested.
+      All financial figures below are estimates, not actual sales or
+      measured production results.
+    </div>
+
+    <!-- PRODUCT SPECIFICATIONS -->
+    <div class="subsection-title-row">
+      <h3>9.1 Product Overview</h3>
+      <span class="badge badge-teal">Proposed Product Configuration</span>
+    </div>
+
+    <div class="spec-grid">
+      <article class="spec-card">
+        <span class="spec-label">Egg Capacity</span>
+        <p class="spec-value">20–30</p>
+        <p class="spec-desc">Eggs per batch (design target)</p>
+      </article>
+
+      <article class="spec-card">
+        <span class="spec-label">Egg Turning</span>
+        <p class="spec-value">Manual</p>
+        <p class="spec-desc">Regular manual turning required</p>
+      </article>
+
+      <article class="spec-card">
+        <span class="spec-label">Humidity</span>
+        <p class="spec-value">Automatic</p>
+        <p class="spec-desc">Subject to hardware verification</p>
+      </article>
+
+      <article class="spec-card">
+        <span class="spec-label">Controller</span>
+        <p class="spec-value">Arduino</p>
+        <p class="spec-desc">Nano-based control system</p>
+      </article>
+    </div>
+
+    <!-- MARKET RESEARCH -->
+    <div class="subsection-title-row">
+      <h3>9.2 Market Research and Competitor Analysis</h3>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Existing Market Product</h3>
+        <p>
+          NKSP Enterprises, Maharashtra, lists a 24-egg incubator
+          at approximately ₹5,599 per unit. The listed product
+          includes an automatic egg-turning mechanism.
+        </p>
+        <div class="callout-note">
+          <strong>Market Reference Price:</strong> ₹5,599
+          <br>
+          <a href="https://www.ndealincubator.com/egg-incubators.html"
+             target="_blank" rel="noopener noreferrer">
+            View Competitor Product Listing
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Our Proposed Product</h3>
+        <p>
+          Our Smart Egg Incubator is designed for small-scale
+          poultry farmers who need an affordable local egg
+          incubation solution with digital monitoring and
+          automatic humidity control.
+        </p>
+        <div class="callout-note">
+          <strong>Proposed Introductory Selling Price:</strong>
+          ₹4,999 per unit.
+        </div>
+      </article>
+    </div>
+
+    <div class="callout-note">
+      The competitor listing is one market example, not a complete
+      market survey. The competitor includes automatic egg turning,
+      whereas our current design requires manual turning. Therefore,
+      product features, warranty, safety and performance must be
+      considered along with price.
+    </div>
+
+    <!-- MANUFACTURING COST -->
+    <div class="subsection-title-row">
+      <h3>9.3 Estimated Manufacturing Cost</h3>
+    </div>
+
+    <article class="card table-card">
+      <p class="table-hint">
+        Preliminary estimated budget for one proposed commercial unit.
+        Replace these values with actual supplier quotations and bills.
+      </p>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sr. No.</th>
+              <th>Component / Activity</th>
+              <th>Estimated Cost (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Insulated Incubator Box</td><td>550</td></tr>
+            <tr><td>2</td><td>Egg Tray and Mesh</td><td>150</td></tr>
+            <tr><td>3</td><td>Arduino Nano</td><td>189</td></tr>
+            <tr><td>4</td><td>DHT22 Sensor</td><td>129</td></tr>
+            <tr><td>5</td><td>16×2 I2C LCD</td><td>223</td></tr>
+            <tr><td>6</td><td>12V 100W PTC Heater</td><td>500</td></tr>
+            <tr><td>7</td><td>12V DC Fan</td><td>200</td></tr>
+            <tr><td>8</td><td>Humidity Control Hardware</td><td>400</td></tr>
+            <tr><td>9</td><td>12V 15A Power Supply</td><td>825</td></tr>
+            <tr><td>10</td><td>Buck Converter</td><td>80</td></tr>
+            <tr><td>11</td><td>Relay, Fuse, Wiring and Switches</td><td>300</td></tr>
+            <tr><td>12</td><td>Assembly Labour</td><td>250</td></tr>
+            <tr><td>13</td><td>Testing and Calibration</td><td>200</td></tr>
+            <tr><td>14</td><td>Packaging</td><td>120</td></tr>
+            <tr><td>15</td><td>Warranty and Overhead Provision</td><td>150</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th colspan="2">Total Estimated Manufacturing Cost</th>
+              <th>₹4,266</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </article>
+
+    <!-- SELLING PRICE AND PROFIT -->
+    <div class="subsection-title-row">
+      <h3>9.4 Selling Price and Profit Analysis</h3>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Proposed Price Calculation</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <tbody>
+              <tr><td>Manufacturing Cost</td><td>₹4,266</td></tr>
+              <tr><td>Proposed Selling Price</td><td>₹4,999</td></tr>
+              <tr><td>Gross Profit</td><td>₹733</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="spec-label">Estimated Gross Profit Margin</span>
+        <p class="spec-value">14.7%</p>
+        <p>
+          Gross Profit = Selling Price − Manufacturing Cost
+        </p>
+        <p>
+          Gross Profit Margin =
+          (733 ÷ 4,999) × 100 ≈ 14.7%
+        </p>
+      </article>
+    </div>
+
+    <div class="callout-warning-soft">
+      This is a preliminary gross profit estimate. Taxes, dealer
+      commission, marketing, distribution, returns and other
+      selling expenses are not included.
+    </div>
+
+    <!-- CUSTOMER BENEFITS -->
+    <div class="subsection-title-row">
+      <h3>9.5 Benefits for Poultry Farmers</h3>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Benefits Before Purchasing</h3>
+        <ul class="check-list">
+          <li>Dependency on external hatcheries.</li>
+          <li>Possible transportation expenses.</li>
+          <li>External hatching service charges.</li>
+          <li>Less control over the hatching schedule.</li>
+          <li>Need to purchase ready-made chicks when
+              self-hatching is not available.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Benefits After Purchasing</h3>
+        <ul class="check-list">
+          <li>Ability to hatch suitable fertile eggs locally.</li>
+          <li>Automatic temperature monitoring and control.</li>
+          <li>Automatic humidity control, once verified.</li>
+          <li>Reduced dependency on external hatcheries.</li>
+          <li>Better control over the incubation schedule.</li>
+          <li>Potential reduction in chick procurement costs.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- COST COMPARISON -->
+    <div class="subsection-title-row">
+      <h3>9.6 Customer Cost Analysis Before and After Purchase</h3>
+    </div>
+
+    <article class="card table-card">
+      <h3>Illustrative Example: Production of 20 Chicks</h3>
+
+      <p>
+        Assume a farmer has access to 25 suitable fertilized eggs.
+        For this example, an 80% hatching rate is assumed.
+      </p>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Fertilized Eggs</td><td>25</td></tr>
+            <tr><td>Assumed Hatching Rate</td><td>80%</td></tr>
+            <tr><td>Expected Chicks</td><td>20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Before Purchasing the Incubator</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <td>20 Ready-Made Chicks</td>
+              <td>20 × ₹25</td>
+              <td>₹500</td>
+            </tr>
+            <tr>
+              <th colspan="2">Total Illustrative Cost</th>
+              <th>₹500</th>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>After Purchasing the Incubator</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Operating Expense</th>
+              <th>Calculation</th>
+              <th>Cost (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fertilized Eggs</td>
+              <td>25 × ₹5 (assumed value)</td>
+              <td>125</td>
+            </tr>
+            <tr>
+              <td>Electricity</td>
+              <td>22.68 Units × ₹10.11</td>
+              <td>229</td>
+            </tr>
+            <tr>
+              <td>Cleaning and Consumables</td>
+              <td>Assumed</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <th colspan="2">Total Operating Cost</th>
+              <th>₹384</th>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-note">
+        <strong>Potential Saving per Batch:</strong>
+        ₹500 − ₹384 = <strong>₹116</strong>
+        <br>
+        This result is based on the stated assumptions. It is not
+        a guaranteed or experimentally measured saving.
+      </div>
+
+      <p class="table-hint">
+        The ₹25 chick value is a benchmark from the NABARD
+        Maharashtra 2025–26 large hatchery model, not a guaranteed
+        local retail price. The ₹5 egg value and cleaning expense
+        are illustrative assumptions.
+      </p>
+    </article>
+
+    <!-- ELECTRICITY CALCULATION -->
+    <div class="subsection-title-row">
+      <h3>9.7 Electricity Consumption Analysis</h3>
+    </div>
+
+    <article class="card">
+      <p>
+        An illustrative electricity calculation is made for a
+        21-day incubation cycle using a 12V 100W PTC heater and
+        a 5W fan.
+      </p>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Equipment</th>
+              <th>Assumption</th>
+              <th>Energy Consumption</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PTC Heater</td>
+              <td>100W, operating 40% of 504 hours</td>
+              <td>20.16 kWh</td>
+            </tr>
+            <tr>
+              <td>DC Fan</td>
+              <td>5W, continuous operation for 504 hours</td>
+              <td>2.52 kWh</td>
+            </tr>
+            <tr>
+              <th colspan="2">Total Estimated Consumption</th>
+              <th>22.68 Units</th>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Estimated Electricity Cost = 22.68 × ₹10.11
+        ≈ ₹229 per cycle.
+      </p>
+
+      <div class="callout-warning-soft">
+        The ₹10.11 rate is an illustrative LT-II commercial
+        variable-charge input (energy plus wheeling) for the
+        applicable Maharashtra tariff category. Electricity
+        duty, fuel adjustment, fixed charges and other bill
+        components may apply. Actual farmer bills may differ.
+        Humidity equipment consumption is not included.
+        Use an energy meter to measure the real consumption.
+      </div>
+    </article>
+
+    <!-- ROI -->
+    <div class="subsection-title-row">
+      <h3>9.8 Investment Recovery Analysis</h3>
+    </div>
+
+    <article class="card">
+      <h3>Illustrative Payback Period</h3>
+      <p>
+        Proposed Incubator Purchase Price = ₹4,999.
+        <br>
+        Assumed Saving per Batch = ₹116.
+      </p>
+      <p>
+        Payback Period = 4,999 ÷ 116
+        ≈ <strong>43.1 batches</strong>.
+      </p>
+      <div class="callout-note">
+        The investment recovery estimate assumes that the same
+        saving is achieved in every batch. Machine maintenance,
+        labour, depreciation, failed hatches and other costs
+        can increase the actual payback period.
+      </div>
+    </article>
+
+    <!-- EXPENSE REDUCTION -->
+    <div class="subsection-title-row">
+      <h3>9.9 Expenses That May Be Reduced</h3>
+    </div>
+
+    <article class="card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Expense</th>
+              <th>Potential Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>External Hatching Service</td>
+              <td>May be reduced when eggs are hatched locally.</td>
+            </tr>
+            <tr>
+              <td>Egg Transportation</td>
+              <td>May be reduced.</td>
+            </tr>
+            <tr>
+              <td>Ready-Made Chick Purchase</td>
+              <td>May be reduced when suitable own eggs are hatched.</td>
+            </tr>
+            <tr>
+              <td>Repeated Temperature Monitoring</td>
+              <td>Reduced through digital monitoring.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Feed, vaccination, medicine, fertile egg costs,
+        electricity, brooding and manual egg-turning labour
+        remain necessary expenses.
+      </p>
+    </article>
+
+    <!-- BUSINESS MODEL -->
+    <div class="subsection-title-row">
+      <h3>9.10 Proposed Business Model</h3>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <h3>Direct Product Sales</h3>
+        <p>
+          Sell the incubator directly to small-scale poultry
+          farmers at the proposed introductory price.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Maintenance Services</h3>
+        <p>
+          Provide repair, sensor replacement, technical
+          support and maintenance services.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Hatching Services</h3>
+        <p>
+          Offer local egg-hatching services after completing
+          repeated full-cycle performance testing.
+        </p>
+      </article>
+    </div>
+
+    <!-- FUTURE SCOPE -->
+    <div class="subsection-title-row">
+      <h3>9.11 Future Business Opportunities and Improvements</h3>
+    </div>
+
+    <article class="card">
+      <ul class="check-list">
+        <li>Automatic egg-turning mechanism.</li>
+        <li>Improved temperature and humidity data logging.</li>
+        <li>Power failure alert and backup supply.</li>
+        <li>Improved insulation and energy efficiency.</li>
+        <li>Better electrical safety and fault protection.</li>
+        <li>Expansion to higher-capacity incubator models.</li>
+        <li>Technical support and maintenance services.</li>
+      </ul>
+    </article>
+
+    <!-- CONCLUSION -->
+    <div class="subsection-title-row">
+      <h3>9.12 Economic Analysis Conclusion</h3>
+    </div>
+
+    <article class="card">
+      <p>
+        The Smart Egg Incubator has potential as an affordable
+        incubation solution for small-scale poultry farmers.
+        The preliminary financial model estimates a manufacturing
+        cost of ₹4,266 and a proposed selling price of ₹4,999,
+        resulting in an estimated gross profit of ₹733 per unit.
+      </p>
+      <p>
+        The product may reduce dependence on external hatcheries
+        and provide greater control over the incubation process.
+        Actual economic benefits will depend on fertile egg costs,
+        local chick prices, electricity consumption, hatchability
+        and regular machine operation.
+      </p>
+      <p>
+        Further testing and cost verification are necessary
+        before commercial production and sales.
+      </p>
+    </article>
+
+    <!-- REFERENCES -->
+    <div class="subsection-title-row">
+      <h3>9.13 References and Data Sources</h3>
+    </div>
+
+    <article class="card">
+      <ol class="check-list">
+        <li>
+          <strong>NKSP Enterprises:</strong>
+          24 Eggs Incubator product listing and market price.
+          <br>
+          <a href="https://www.ndealincubator.com/egg-incubators.html"
+             target="_blank" rel="noopener noreferrer">
+            View Product Listing
+          </a>
+        </li>
+        <li>
+          <strong>NABARD, Maharashtra Regional Office:</strong>
+          Unit Cost Handbook 2025–26, poultry hatchery
+          techno-economic parameters (including hatching
+          percentage, hatching expense and chick sale price).
+          <br>
+          <a href="https://www.nabard.org/auth/writereaddata/tender/pub_2105250400341558.pdf"
+             target="_blank" rel="noopener noreferrer">
+            View NABARD Unit Cost PDF
+          </a>
+        </li>
+        <li>
+          <strong>Tamil Nadu Agricultural University:</strong>
+          Poultry hatching conditions, incubation period,
+          humidity and egg-turning guidance.
+          <br>
+          <a href="https://agritech.tnau.ac.in/animal_husbandry/ani_chik_laying.html"
+             target="_blank" rel="noopener noreferrer">
+            View Poultry Hatching Guidelines
+          </a>
+        </li>
+        <li>
+          <strong>MSEDCL / MERC:</strong>
+          Maharashtra electricity tariff documents for
+          FY 2026–27.
+          <br>
+          <a href="https://www.mahadiscom.in/en/consumer/tariff-details/"
+             target="_blank" rel="noopener noreferrer">
+            View Official Tariff Documents
+          </a>
+        </li>
+      </ol>
+
+      <div class="callout-note">
+        Component costs and other manufacturing expenses are
+        preliminary team estimates. They should be replaced
+        by actual purchase invoices and supplier quotations
+        before final commercial feasibility assessment.
+      </div>
+    </article>
+
+  </div>
+</section>
+
+    <!-- =========================
+         10. DOCUMENTATION & RESOURCES
+         ========================= -->
+    <section id="documentation-resources" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">09 · Files &amp; Downloads</span>
+          <h2>Documentation &amp; Resources</h2>
+          <p class="section-lead">
+            Central repository links for reports, firmware, CAD models, poster, demonstration video, and project photos. Update placeholder URLs as files are finalized.
+          </p>
+        </div>
+
+        <div class="grid-3 resources-grid">
+          <!-- EDIT HERE: Place files in docs/, code/, cad/ and update href attributes -->
+          <article class="card resource-card">
+            <div class="resource-top">
+              <span class="badge badge-outline">PDF Document</span>
+              <span class="status-pill status-placeholder">Pending Upload</span>
+            </div>
+            <h3>Project Report PDF</h3>
+            <p>Complete Makerspace engineering report, literature review, and test documentation.</p>
+            <a href="#documentation-resources" class="btn btn-resource" data-placeholder-link="docs/Smart-Egg-Incubator-Report.pdf">
+              Upload / Link Report PDF
+            </a>
+          </article>
+
+          <article class="card resource-card">
+            <div class="resource-top">
+              <span class="badge badge-teal">.INO Sketch</span>
+              <span class="status-pill status-reported">Verified Sketch</span>
+            </div>
+            <h3>Arduino Source Code</h3>
+            <p>Download verified Arduino Nano sketch or view the syntax-highlighted code section.</p>
+            <div class="resource-btn-group">
+              <a href="code/smart_egg_incubator.ino" download class="btn btn-resource">Download .ino</a>
+              <a href="#arduino-code" class="btn btn-resource-ghost">View Section</a>
+            </div>
+          </article>
+
+          <article class="card resource-card">
+            <div class="resource-top">
+              <span class="badge badge-outline">CAD Package</span>
+              <span class="status-pill status-placeholder">Pending Upload</span>
+            </div>
+            <h3>CAD Files</h3>
+            <p>3D enclosure, egg tray, and component mounting drawings (STEP / STL / DWG).</p>
+            <a href="#mechanical-design" class="btn btn-resource" data-placeholder-link="cad/incubator-cad-files.zip">
+              Link CAD Archive
+            </a>
+          </article>
+
+          <article class="card resource-card">
+            <div class="resource-top">
+              <span class="badge badge-teal">Exhibition Poster</span>
+              <span class="status-pill status-reported">Poster Ready</span>
+            </div>
+            <h3>Project Poster</h3>
+            <p>Sanjivani University Makerspace presentation poster summarizing architecture &amp; build.</p>
+            <div class="resource-btn-group">
+              <a href="#project-poster-preview" class="btn btn-resource">View Poster</a>
+              <a href="images/project-poster.jpg" download class="btn btn-resource-ghost">Download .jpg</a>
+            </div>
+          </article>
+
+          <article class="card resource-card">
+            <div class="resource-top">
+              <span class="badge badge-teal">Video Demo</span>
+              <span class="status-pill status-reported">MP4 Ready</span>
+            </div>
+            <h3>Prototype Demonstration Video</h3>
+            <p>Walkthrough video showing LCD readout, fan operation, and relay bulb switching.</p>
+            <div class="resource-btn-group">
+              <a href="#demo-video-player" class="btn btn-resource">Watch Video</a>
+              <a href="video/demonstration-video.mp4" download class="btn btn-resource-ghost">Download .mp4</a>
+            </div>
+          </article>
+
+          <article class="card resource-card">
+            <div class="resource-top">
+              <span class="badge badge-teal">Visual Archive</span>
+              <span class="status-pill status-reported">8 Categories</span>
+            </div>
+            <h3>Project Photos</h3>
+            <p>Browse build, electronics, wiring, and testing photographs in the gallery above.</p>
+            <a href="#photo-gallery" class="btn btn-resource">Open Photo Gallery</a>
+          </article>
+        </div>
+
+        <!-- Embedded Project Poster & Demonstration Video Showcase -->
+        <div class="grid-2" style="margin-top: 1.75rem;">
+          <article class="card" id="project-poster-preview">
+            <div class="card-header-row">
+              <h3>Project Exhibition Poster</h3>
+              <span class="status-pill status-reported">Click to Enlarge</span>
+            </div>
+            <p class="table-hint">
+              Click the poster below to inspect full resolution in the lightbox or download it above.
+            </p>
+            <figure class="gallery-card" style="box-shadow: none;">
+              <img
+                src="images/project-poster.jpg"
+                alt="Smart Egg Incubator Project Poster showing Problem, Solution, Key Features, System Architecture, How It Works, Benefits, and Team No. 12"
+                class="lightbox-trigger"
+                style="aspect-ratio: auto; max-height: 440px; object-fit: contain; background: #06101f;"
+                data-caption="Smart Egg Incubator – Exhibition Project Poster (Team No. 12, Sanjivani University)"
+              />
+            </figure>
+          </article>
+
+          <article class="card" id="demo-video-player">
+            <div class="card-header-row">
+              <h3>Prototype Demonstration Video Player</h3>
+              <span class="status-pill status-reported">video/demonstration-video.mp4</span>
+            </div>
+            <p class="table-hint">
+              Play the recorded prototype demonstration directly below or use the download button above.
+            </p>
+            <video class="demo-video-player" controls playsinline preload="metadata" poster="images/hero-prototype.jpg">
+              <source src="video/demonstration-video.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video playback. You can <a href="video/demonstration-video.mp4" download>download the demonstration video (.mp4)</a> instead.
+            </video>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         TEAM SECTION
+         ========================= -->
+    <section id="team" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Project Contributors</span>
+          <h2>Team No. 12 &amp; Project Guide</h2>
+          <p class="section-lead">
+            Sanjivani University · Academic Year 2026–2027. Team members, assigned responsibilities, and project supervision.
+          </p>
+        </div>
+
+        <!-- Project Guide Card -->
+        <article class="card guide-card">
+          <img src="images/team-guide.jpg" alt="Dr. Kiran Wakchaure, Project Guide" class="guide-avatar" style="object-position: center 45%; background: #0f172a;" />
+          <div class="guide-info">
+            <span class="badge badge-teal">Project Guide</span>
+            <h3>Dr. Kiran Wakchaure</h3>
+            <p class="team-affiliation">Sanjivani University · Makerspace Engineering Project</p>
+            <p class="team-role">Faculty supervision, engineering design review, and academic guidance for Team No. 12.</p>
+          </div>
+        </article>
+
+        <!-- Team Members -->
+        <div class="grid-4 team-grid">
+          <article class="card team-card">
+            <span class="status-pill status-reported">Member 01</span>
+            <h3>Sanket Gunjal</h3>
+            <p class="team-id">Roll No.: 2126UMEM1092</p>
+            <p class="team-role"><strong>Responsibility:</strong> Mechanical Design &amp; Fabrication</p>
+          </article>
+
+          <article class="card team-card">
+            <span class="status-pill status-reported">Member 02</span>
+            <h3>Tejas Waghchaure</h3>
+            <p class="team-id">Roll No.: 2126UMEM1072</p>
+            <p class="team-role"><strong>Responsibility:</strong> Electronic Components &amp; Wiring</p>
+          </article>
+
+          <article class="card team-card">
+            <span class="status-pill status-reported">Member 03</span>
+            <h3>Om Pradhan</h3>
+            <p class="team-id">Roll No.: 2126UMEM1051</p>
+            <p class="team-role"><strong>Responsibility:</strong> Arduino Programming &amp; Automation</p>
+          </article>
+
+          <article class="card team-card">
+            <span class="status-pill status-reported">Member 04</span>
+            <h3>Sainath Sinare</h3>
+            <p class="team-id">Roll No.: 2126UMEM1064</p>
+            <p class="team-role"><strong>Responsibility:</strong> Testing, Documentation &amp; Website Development</p>
+          </article>
+        </div>
+
+        <!-- Team Responsibility Distribution Table -->
+        <div class="card table-card" style="margin-top: 1.5rem;">
+          <div class="card-header-row">
+            <h3>Smart Egg Incubator – Team Responsibility Distribution</h3>
+            <span class="badge badge-teal">Team No. 12</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Sr. No.</th>
+                  <th>Roll No.</th>
+                  <th>Student Name</th>
+                  <th>Assigned Responsibility</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>1</code></td>
+                  <td><code>2126UMEM1092</code></td>
+                  <td><strong>Sanket Gunjal</strong></td>
+                  <td>Mechanical Design &amp; Fabrication</td>
+                </tr>
+                <tr>
+                  <td><code>2</code></td>
+                  <td><code>2126UMEM1072</code></td>
+                  <td><strong>Tejas Waghchaure</strong></td>
+                  <td>Electronic Components &amp; Wiring</td>
+                </tr>
+                <tr>
+                  <td><code>3</code></td>
+                  <td><code>2126UMEM1051</code></td>
+                  <td><strong>Om Pradhan</strong></td>
+                  <td>Arduino Programming &amp; Automation</td>
+                </tr>
+                <tr>
+                  <td><code>4</code></td>
+                  <td><code>2126UMEM1064</code></td>
+                  <td><strong>Sainath Sinare</strong></td>
+                  <td>Testing, Documentation &amp; Website Development</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         ADDITIONAL WORK & SKILLS LEARNED
+         ========================= -->
+    <section id="additional-skills" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Additional Work · Makerspace Exposure</span>
+          <h2>Additional Skills Learned During the Smart Egg Incubator Project</h2>
+          <p class="section-lead">
+            During the development of our Smart Egg Incubator project, we also gained practical exposure to modern manufacturing technologies, including <strong>Laser Cutting</strong> and <strong>3D Printing</strong>. These technologies helped us understand how digital designs are converted into physical components for prototyping, product development, fabrication, and manufacturing.
+          </p>
+        </div>
+
+        <!-- Laser Cutting & 3D Printing Deep-Dive Cards -->
+        <div class="grid-2" style="margin-bottom: 1.75rem;">
+          <!-- Laser Cutting -->
+          <article class="card">
+            <div class="card-header-row">
+              <h3>Laser Cutting</h3>
+              <span class="badge badge-teal">SIL Laser · LaserCAD</span>
+            </div>
+            <p>
+              Laser cutting is a non-contact manufacturing process that uses a focused laser beam to cut, engrave, or mark different materials. The laser beam generates concentrated heat, which removes or separates material along a programmed path.
+            </p>
+            <div class="callout-note">
+              <strong>Machine &amp; Software Used:</strong><br />
+              Machine: SIL Laser Cutting and Engraving Machine &middot; Software: LaserCAD &middot; Operations: Cutting and engraving &middot; Design: Text and geometric shapes
+            </div>
+
+            <h4 style="margin-top: 1.15rem;">Working Procedure</h4>
+            <ol class="check-list">
+              <li>Created the required design in LaserCAD.</li>
+              <li>Added text and geometric shapes to the design.</li>
+              <li>Arranged the design according to the required dimensions.</li>
+              <li>Assigned different layers for cutting and engraving.</li>
+              <li>Set speed and power parameters according to the material.</li>
+              <li>Placed the material on the laser machine bed.</li>
+              <li>Set the machine origin and checked the working area using the Run Box function.</li>
+              <li>Sent the design to the machine.</li>
+              <li>Started the laser cutting or engraving operation.</li>
+              <li>Inspected the finished output.</li>
+            </ol>
+
+            <h4 style="margin-top: 1.15rem;">Important Parameters</h4>
+            <p>Speed &middot; Laser power &middot; Frequency (where applicable) &middot; Number of passes &middot; Focus position &middot; Material thickness.</p>
+
+            <h4 style="margin-top: 1rem;">Applications</h4>
+            <p>Sheet fabrication, nameplates and labels, acrylic and plywood components, mechanical panels, decorative designs, and industrial prototypes.</p>
+
+            <h4 style="margin-top: 1rem;">Skills Learned</h4>
+            <ul class="check-list">
+              <li>Operating LaserCAD software and preparing vector-based designs.</li>
+              <li>Understanding cutting and engraving layers and selecting suitable laser parameters.</li>
+              <li>Setting the machine origin and observing laser cutting and engraving operations.</li>
+            </ul>
+          </article>
+
+          <!-- 3D Printing -->
+          <article class="card">
+            <div class="card-header-row">
+              <h3>3D Printing</h3>
+              <span class="badge badge-teal">Bambu Lab · FDM</span>
+            </div>
+            <p>
+              3D printing is an additive manufacturing process in which a physical object is produced by depositing material layer by layer from a digital 3D model. We gained practical exposure to a <strong>Bambu Lab FDM 3D printer</strong> and observed the manufacturing of a small cylindrical component.
+            </p>
+            <div class="callout-note">
+              <strong>Machine &amp; Technology:</strong><br />
+              Printer Brand: Bambu Lab &middot; Technology: FDM (Fused Deposition Modeling) &middot; Material: Thermoplastic filament &middot; Input: Digital 3D model &rarr; Output: 3D physical component
+            </div>
+
+            <h4 style="margin-top: 1.15rem;">Working Procedure</h4>
+            <ol class="check-list">
+              <li>Created a 3D model using CAD software.</li>
+              <li>Exported the model into STL or 3MF format.</li>
+              <li>Imported the model into slicing software.</li>
+              <li>Selected the appropriate filament and print settings.</li>
+              <li>Adjusted layer height, infill, speed, and support settings.</li>
+              <li>Prepared the printer and loaded the filament.</li>
+              <li>Started the printing process.</li>
+              <li>Observed the layer-by-layer deposition of material.</li>
+              <li>Removed the component after printing and cooling.</li>
+              <li>Inspected the finished component.</li>
+            </ol>
+
+            <h4 style="margin-top: 1.15rem;">Important Printing Parameters</h4>
+            <p>Layer height &middot; Infill density &middot; Printing speed &middot; Nozzle temperature &middot; Bed temperature &middot; Wall thickness &middot; Support structures &middot; Cooling settings.</p>
+
+            <h4 style="margin-top: 1rem;">Common 3D Printing Materials</h4>
+            <ul class="check-list">
+              <li><strong>PLA</strong> – Easy-to-print material for prototypes.</li>
+              <li><strong>PETG</strong> – Material used for tougher functional components.</li>
+              <li><strong>ABS</strong> – Engineering plastic requiring controlled printing conditions.</li>
+              <li><strong>TPU</strong> – Flexible printing material.</li>
+              <li><strong>Nylon</strong> – Tough material used for functional applications.</li>
+            </ul>
+
+            <h4 style="margin-top: 1rem;">Applications &amp; Skills Learned</h4>
+            <p>
+              <strong>Applications:</strong> Mechanical prototypes, customized components, brackets and holders, machine enclosures, replacement parts, product development, and educational models.
+            </p>
+            <p style="margin-top: 0.5rem;">
+              <strong>Skills:</strong> Understanding FDM technology, basic 3D printer components, filament-based manufacturing, slicing and print settings, layer-by-layer deposition, and observing physical component production.
+            </p>
+          </article>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="card table-card" style="margin-bottom: 1.75rem;">
+          <div class="card-header-row">
+            <h3>Comparison Between Laser Cutting and 3D Printing</h3>
+            <span class="badge badge-neutral">Process Overview</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Laser Cutting</th>
+                  <th>3D Printing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Process</strong></td>
+                  <td>Thermal cutting and engraving</td>
+                  <td>Additive manufacturing</td>
+                </tr>
+                <tr>
+                  <td><strong>Input</strong></td>
+                  <td>2D vector design</td>
+                  <td>3D CAD model</td>
+                </tr>
+                <tr>
+                  <td><strong>Output</strong></td>
+                  <td>Cut or engraved sheet components</td>
+                  <td>3D components</td>
+                </tr>
+                <tr>
+                  <td><strong>Software</strong></td>
+                  <td>LaserCAD</td>
+                  <td>Bambu Studio</td>
+                </tr>
+                <tr>
+                  <td><strong>Common materials</strong></td>
+                  <td>Suitable sheet materials</td>
+                  <td>Thermoplastic filament</td>
+                </tr>
+                <tr>
+                  <td><strong>Main application</strong></td>
+                  <td>Sheet fabrication</td>
+                  <td>Prototyping and component manufacturing</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Safety Precautions & Outcomes -->
+        <div class="grid-2" style="margin-bottom: 1.75rem;">
+          <article class="card">
+            <div class="card-header-row">
+              <h3>Laser Cutting Safety Precautions</h3>
+              <span class="badge badge-outline">Lab Safety</span>
+            </div>
+            <ul class="check-list">
+              <li>Never look directly into the laser beam.</li>
+              <li>Keep the machine enclosure closed during operation.</li>
+              <li>Ensure proper exhaust ventilation.</li>
+              <li>Never leave the machine unattended.</li>
+              <li>Use only approved materials.</li>
+              <li>Avoid cutting PVC and unidentified plastics.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header-row">
+              <h3>3D Printing Safety Precautions</h3>
+              <span class="badge badge-outline">Lab Safety</span>
+            </div>
+            <ul class="check-list">
+              <li>Avoid touching the hot nozzle and heated bed.</li>
+              <li>Keep hands away from moving components.</li>
+              <li>Use suitable ventilation.</li>
+              <li>Place the printer on a stable surface.</li>
+              <li>Allow printed parts to cool before removal.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.75rem;">
+          <article class="card">
+            <h3>Learning Outcomes</h3>
+            <p>
+              Through these practical activities, we developed a better understanding of modern manufacturing technologies. We learned how digital designs are transformed into physical products using laser cutting and additive manufacturing. These skills improved our knowledge of CAD, fabrication, prototyping, machine operation, and product development, and can support future development of our Smart Egg Incubator project.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Conclusion</h3>
+            <p>
+              Laser cutting and 3D printing provided valuable practical learning experiences during our project work. Laser cutting helped us understand sheet-based fabrication and engraving, while 3D printing introduced us to additive manufacturing and the production of customized three-dimensional components—expanding our practical engineering knowledge of digital design to real-world manufacturing.
+            </p>
+          </article>
+        </div>
+
+        <!-- Additional Work Photographs -->
+        <div class="subsection-title-row">
+          <h3>Additional Work Gallery — Laser Cutting &amp; 3D Printing</h3>
+          <span class="status-pill status-reported">5 Makerspace Photos · Click to Enlarge</span>
+        </div>
+
+        <div class="gallery-grid gallery-grid-3">
+          <figure class="gallery-card">
+            <img src="images/skill-laser-machine.jpg" alt="SIL Laser Cutting and Engraving Machine in the Makerspace" class="lightbox-trigger" data-caption="SIL Laser Cutting and Engraving Machine (Makerspace Lab)" />
+            <figcaption>
+              <strong>SIL Laser Cutting &amp; Engraving Machine</strong>
+              <span><code>images/skill-laser-machine.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/skill-lasercad-software.jpg" alt="LaserCAD software screen showing vector geometry and cutting layer parameters" class="lightbox-trigger" data-caption="LaserCAD Software — Vector Design, Layer Settings &amp; Run Box Check" />
+            <figcaption>
+              <strong>LaserCAD Design &amp; Parameter Setup</strong>
+              <span><code>images/skill-lasercad-software.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/skill-laser-controller.jpg" alt="SIL Laser touchscreen controller showing SAIII job progress at 99 percent" class="lightbox-trigger" data-caption="SIL Laser Machine Controller — Origin &amp; Job Execution Display" />
+            <figcaption>
+              <strong>SIL Laser Controller Panel</strong>
+              <span><code>images/skill-laser-controller.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/skill-laser-cutting-action.jpg" alt="Laser cutting head engraving and cutting SAIII text on sheet material" class="lightbox-trigger" data-caption="Laser Cutting &amp; Engraving Operation on Sheet Material" />
+            <figcaption>
+              <strong>Laser Cutting &amp; Engraving Operation</strong>
+              <span><code>images/skill-laser-cutting-action.jpg</code></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="images/skill-3d-printing-bambu.jpg" alt="Bambu Lab A1 FDM 3D printer with white cylindrical printed component on build plate" class="lightbox-trigger" data-caption="Bambu Lab A1 FDM 3D Printer &amp; Printed Cylindrical Component" />
+            <figcaption>
+              <strong>Bambu Lab A1 FDM 3D Printer</strong>
+              <span><code>images/skill-3d-printing-bambu.jpg</code></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-brand">
+        <p class="footer-title">Smart Egg Incubator – Engineering Journal</p>
+        <p class="footer-meta">Team No. 12 · Sanjivani University · Academic Year 2026–2027</p>
+        <p class="footer-sub">Makerspace Engineering Project · Project Guide: Dr. Kiran Wakchaure</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top" class="back-to-top">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       LIGHTBOX MODAL FOR IMAGES
+       ========================= -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImage" src="" alt="" />
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">&#8250;</button>
+    </div>
+  </div>
+
+  <!-- Toast notification for Copy Code & placeholder links -->
+  <div class="toast" id="toastNotice" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
