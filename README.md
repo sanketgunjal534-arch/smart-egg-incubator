@@ -1,1 +1,0 @@
-# smart-egg-incubator
